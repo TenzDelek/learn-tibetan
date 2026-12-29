@@ -1,0 +1,307 @@
+{
+  "id": "vowels",
+  "title": "The 4 vowels",
+  "titleTibetan": "དབྱངས་བཞི།",
+  "summary": "Four small signs change “a” into i, u, e and o.",
+  "lessons": [
+    {
+      "id": "vowels-1",
+      "title": "ི ུ ེ ོ",
+      "intro": [
+        "A letter on its own is said with “a”. To change the vowel, a sign is added above or below the letter.",
+        "The signs are shown here on ཨ. Three sit above the letter; one sits below."
+      ],
+      "items": [
+        "vowel-i",
+        "vowel-u",
+        "vowel-e",
+        "vowel-o"
+      ]
+    },
+    {
+      "id": "vowels-2",
+      "title": "ཀི ཀུ ཀེ ཀོ",
+      "intro": [
+        "The same four signs on ཀ. Read the letter first, then the vowel."
+      ],
+      "items": [
+        "ki",
+        "ku",
+        "ke",
+        "ko"
+      ]
+    },
+    {
+      "id": "vowels-3",
+      "title": "Letters that are words",
+      "intro": [
+        "Some letters are already whole words."
+      ],
+      "items": [
+        "word-nga",
+        "word-kha",
+        "word-sha",
+        "word-ja",
+        "word-nya"
+      ]
+    },
+    {
+      "id": "vowels-4",
+      "title": "First words",
+      "items": [
+        "mi",
+        "me",
+        "chu",
+        "ri",
+        "so"
+      ]
+    },
+    {
+      "id": "vowels-5",
+      "title": "More words",
+      "items": [
+        "lo",
+        "bu",
+        "mo",
+        "kho",
+        "tshe"
+      ]
+    },
+    {
+      "id": "vowels-6",
+      "title": "Two syllables",
+      "intro": [
+        "Syllables are separated by a small dot called a tsheg (་). A word can be one syllable or several."
+      ],
+      "items": [
+        "a-ma",
+        "nyi-ma",
+        "bu-mo",
+        "a-ni",
+        "lo-ma"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "vowel-i",
+      "kind": "vowel",
+      "tibetan": "ཨི",
+      "phonetic": "i",
+      "wylie": "i",
+      "note": "Gigu (གི་གུ): a hook above the letter. Sounds like the i in “machine”."
+    },
+    {
+      "id": "vowel-u",
+      "kind": "vowel",
+      "tibetan": "ཨུ",
+      "phonetic": "u",
+      "wylie": "u",
+      "note": "Zhabkyu (ཞབས་ཀྱུ): a hook below the letter. Sounds like the u in “rule”."
+    },
+    {
+      "id": "vowel-e",
+      "kind": "vowel",
+      "tibetan": "ཨེ",
+      "phonetic": "e",
+      "wylie": "e",
+      "note": "Drengbu (འགྲེང་བུ): a slanted stroke above the letter. Sounds like the e in “they”."
+    },
+    {
+      "id": "vowel-o",
+      "kind": "vowel",
+      "tibetan": "ཨོ",
+      "phonetic": "o",
+      "wylie": "o",
+      "note": "Naro (ན་རོ): a pair of wings above the letter. Sounds like the o in “go”."
+    },
+    {
+      "id": "ki",
+      "kind": "syllable",
+      "tibetan": "ཀི",
+      "phonetic": "ki",
+      "wylie": "ki"
+    },
+    {
+      "id": "ku",
+      "kind": "syllable",
+      "tibetan": "ཀུ",
+      "phonetic": "ku",
+      "wylie": "ku"
+    },
+    {
+      "id": "ke",
+      "kind": "syllable",
+      "tibetan": "ཀེ",
+      "phonetic": "ke",
+      "wylie": "ke"
+    },
+    {
+      "id": "ko",
+      "kind": "syllable",
+      "tibetan": "ཀོ",
+      "phonetic": "ko",
+      "wylie": "ko"
+    },
+    {
+      "id": "word-nga",
+      "kind": "word",
+      "tibetan": "ང",
+      "phonetic": "nga",
+      "wylie": "nga",
+      "meaning": "I, me"
+    },
+    {
+      "id": "word-kha",
+      "kind": "word",
+      "tibetan": "ཁ",
+      "phonetic": "kha",
+      "wylie": "kha",
+      "meaning": "mouth"
+    },
+    {
+      "id": "word-sha",
+      "kind": "word",
+      "tibetan": "ཤ",
+      "phonetic": "sha",
+      "wylie": "sha",
+      "meaning": "meat"
+    },
+    {
+      "id": "word-ja",
+      "kind": "word",
+      "tibetan": "ཇ",
+      "phonetic": "ja",
+      "wylie": "ja",
+      "meaning": "tea"
+    },
+    {
+      "id": "word-nya",
+      "kind": "word",
+      "tibetan": "ཉ",
+      "phonetic": "nya",
+      "wylie": "nya",
+      "meaning": "fish"
+    },
+    {
+      "id": "mi",
+      "kind": "word",
+      "tibetan": "མི",
+      "phonetic": "mi",
+      "wylie": "mi",
+      "meaning": "person"
+    },
+    {
+      "id": "me",
+      "kind": "word",
+      "tibetan": "མེ",
+      "phonetic": "me",
+      "wylie": "me",
+      "meaning": "fire"
+    },
+    {
+      "id": "chu",
+      "kind": "word",
+      "tibetan": "ཆུ",
+      "phonetic": "chhu",
+      "wylie": "chu",
+      "meaning": "water"
+    },
+    {
+      "id": "ri",
+      "kind": "word",
+      "tibetan": "རི",
+      "phonetic": "ri",
+      "wylie": "ri",
+      "meaning": "mountain"
+    },
+    {
+      "id": "so",
+      "kind": "word",
+      "tibetan": "སོ",
+      "phonetic": "so",
+      "wylie": "so",
+      "meaning": "tooth"
+    },
+    {
+      "id": "lo",
+      "kind": "word",
+      "tibetan": "ལོ",
+      "phonetic": "lo",
+      "wylie": "lo",
+      "meaning": "year"
+    },
+    {
+      "id": "bu",
+      "kind": "word",
+      "tibetan": "བུ",
+      "phonetic": "bu",
+      "wylie": "bu",
+      "meaning": "boy, son"
+    },
+    {
+      "id": "mo",
+      "kind": "word",
+      "tibetan": "མོ",
+      "phonetic": "mo",
+      "wylie": "mo",
+      "meaning": "she"
+    },
+    {
+      "id": "kho",
+      "kind": "word",
+      "tibetan": "ཁོ",
+      "phonetic": "kho",
+      "wylie": "kho",
+      "meaning": "he"
+    },
+    {
+      "id": "tshe",
+      "kind": "word",
+      "tibetan": "ཚེ",
+      "phonetic": "tshe",
+      "wylie": "tshe",
+      "meaning": "life"
+    },
+    {
+      "id": "a-ma",
+      "kind": "word",
+      "tibetan": "ཨ་མ",
+      "phonetic": "ama",
+      "wylie": "a ma",
+      "meaning": "mother"
+    },
+    {
+      "id": "nyi-ma",
+      "kind": "word",
+      "tibetan": "ཉི་མ",
+      "phonetic": "nyima",
+      "wylie": "nyi ma",
+      "meaning": "sun, day"
+    },
+    {
+      "id": "bu-mo",
+      "kind": "word",
+      "tibetan": "བུ་མོ",
+      "phonetic": "bumo",
+      "wylie": "bu mo",
+      "meaning": "girl, daughter"
+    },
+    {
+      "id": "a-ni",
+      "kind": "word",
+      "tibetan": "ཨ་ནི",
+      "phonetic": "ani",
+      "wylie": "a ni",
+      "meaning": "nun; aunt"
+    },
+    {
+      "id": "lo-ma",
+      "kind": "word",
+      "tibetan": "ལོ་མ",
+      "phonetic": "loma",
+      "wylie": "lo ma",
+      "meaning": "leaf"
+    }
+  ]
+}

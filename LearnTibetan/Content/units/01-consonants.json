@@ -1,0 +1,341 @@
+{
+  "id": "consonants",
+  "title": "The 30 consonants",
+  "titleTibetan": "གསལ་བྱེད་སུམ་ཅུ།",
+  "summary": "Every letter, its sound and how to write it.",
+  "lessons": [
+    {
+      "id": "consonants-1",
+      "title": "ཀ ཁ ག ང",
+      "intro": [
+        "Tibetan has 30 consonants. Each one is said with a built-in “a”, so ཀ is “ka”, not just “k”.",
+        "They are learned in rows of four. Listen for two things in every letter: whether it has a puff of air, and whether it is said high or low."
+      ],
+      "items": [
+        "ka",
+        "kha",
+        "ga",
+        "nga"
+      ]
+    },
+    {
+      "id": "consonants-2",
+      "title": "ཅ ཆ ཇ ཉ",
+      "intro": [
+        "The same pattern as the first row: no puff of air, a puff of air, low and breathy, then a nasal sound."
+      ],
+      "items": [
+        "ca",
+        "cha",
+        "ja",
+        "nya"
+      ]
+    },
+    {
+      "id": "consonants-3",
+      "title": "ཏ ཐ ད ན",
+      "items": [
+        "ta",
+        "tha",
+        "da",
+        "na"
+      ]
+    },
+    {
+      "id": "consonants-4",
+      "title": "པ ཕ བ མ",
+      "items": [
+        "pa",
+        "pha",
+        "ba",
+        "ma"
+      ]
+    },
+    {
+      "id": "consonants-5",
+      "title": "ཙ ཚ ཛ ཝ",
+      "items": [
+        "tsa",
+        "tsha",
+        "dza",
+        "wa"
+      ]
+    },
+    {
+      "id": "consonants-6",
+      "title": "ཞ ཟ འ ཡ",
+      "intro": [
+        "ཞ and ཟ are written “zha” and “za”, but in Lhasa speech they sound like a low “sha” and a low “sa”."
+      ],
+      "items": [
+        "zha",
+        "za",
+        "achung",
+        "ya"
+      ]
+    },
+    {
+      "id": "consonants-7",
+      "title": "ར ལ ཤ ས",
+      "items": [
+        "ra",
+        "la",
+        "sha",
+        "sa"
+      ]
+    },
+    {
+      "id": "consonants-8",
+      "title": "ཧ ཨ",
+      "intro": [
+        "The last two. ཨ carries a vowel when a word starts with a vowel sound, as in ཨ་མ “mother”."
+      ],
+      "items": [
+        "ha",
+        "a"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "ka",
+      "kind": "letter",
+      "tibetan": "ཀ",
+      "phonetic": "ka",
+      "wylie": "ka",
+      "note": "High tone. Like the k in “skate”, with no puff of air."
+    },
+    {
+      "id": "kha",
+      "kind": "letter",
+      "tibetan": "ཁ",
+      "phonetic": "kha",
+      "wylie": "kha",
+      "note": "High tone. A k with a strong puff of air, as in “kite”."
+    },
+    {
+      "id": "ga",
+      "kind": "letter",
+      "tibetan": "ག",
+      "phonetic": "ga",
+      "wylie": "ga",
+      "note": "Low tone. Starts between k and g, said low and breathy."
+    },
+    {
+      "id": "nga",
+      "kind": "letter",
+      "tibetan": "ང",
+      "phonetic": "nga",
+      "wylie": "nga",
+      "note": "Low tone. The ng of “sing”, but at the start of the syllable."
+    },
+    {
+      "id": "ca",
+      "kind": "letter",
+      "tibetan": "ཅ",
+      "phonetic": "cha",
+      "wylie": "ca",
+      "note": "High tone. Like the ch in “catch”, with no puff of air."
+    },
+    {
+      "id": "cha",
+      "kind": "letter",
+      "tibetan": "ཆ",
+      "phonetic": "chha",
+      "wylie": "cha",
+      "note": "High tone. A ch with a strong puff of air, as in “cheese”."
+    },
+    {
+      "id": "ja",
+      "kind": "letter",
+      "tibetan": "ཇ",
+      "phonetic": "ja",
+      "wylie": "ja",
+      "note": "Low tone. Between ch and j, said low and breathy."
+    },
+    {
+      "id": "nya",
+      "kind": "letter",
+      "tibetan": "ཉ",
+      "phonetic": "nya",
+      "wylie": "nya",
+      "note": "Low tone. Like the ny in “canyon”."
+    },
+    {
+      "id": "ta",
+      "kind": "letter",
+      "tibetan": "ཏ",
+      "phonetic": "ta",
+      "wylie": "ta",
+      "note": "High tone. Like the t in “stop”, with no puff of air. The tongue touches the teeth."
+    },
+    {
+      "id": "tha",
+      "kind": "letter",
+      "tibetan": "ཐ",
+      "phonetic": "tha",
+      "wylie": "tha",
+      "note": "High tone. A t with a puff of air, as in “top”. Never the th of “think”."
+    },
+    {
+      "id": "da",
+      "kind": "letter",
+      "tibetan": "ད",
+      "phonetic": "da",
+      "wylie": "da",
+      "note": "Low tone. Between t and d, said low and breathy."
+    },
+    {
+      "id": "na",
+      "kind": "letter",
+      "tibetan": "ན",
+      "phonetic": "na",
+      "wylie": "na",
+      "note": "Low tone. Like the n in “nine”."
+    },
+    {
+      "id": "pa",
+      "kind": "letter",
+      "tibetan": "པ",
+      "phonetic": "pa",
+      "wylie": "pa",
+      "note": "High tone. Like the p in “spot”, with no puff of air."
+    },
+    {
+      "id": "pha",
+      "kind": "letter",
+      "tibetan": "ཕ",
+      "phonetic": "pha",
+      "wylie": "pha",
+      "note": "High tone. A p with a puff of air, as in “pot”. Never an f."
+    },
+    {
+      "id": "ba",
+      "kind": "letter",
+      "tibetan": "བ",
+      "phonetic": "ba",
+      "wylie": "ba",
+      "note": "Low tone. Between p and b, said low and breathy."
+    },
+    {
+      "id": "ma",
+      "kind": "letter",
+      "tibetan": "མ",
+      "phonetic": "ma",
+      "wylie": "ma",
+      "note": "Low tone. Like the m in “mother”."
+    },
+    {
+      "id": "tsa",
+      "kind": "letter",
+      "tibetan": "ཙ",
+      "phonetic": "tsa",
+      "wylie": "tsa",
+      "note": "High tone. Like the ts in “cats”, with no puff of air."
+    },
+    {
+      "id": "tsha",
+      "kind": "letter",
+      "tibetan": "ཚ",
+      "phonetic": "tsha",
+      "wylie": "tsha",
+      "note": "High tone. A ts with a strong puff of air."
+    },
+    {
+      "id": "dza",
+      "kind": "letter",
+      "tibetan": "ཛ",
+      "phonetic": "dza",
+      "wylie": "dza",
+      "note": "Low tone. Like the ds in “adds”, said low."
+    },
+    {
+      "id": "wa",
+      "kind": "letter",
+      "tibetan": "ཝ",
+      "phonetic": "wa",
+      "wylie": "wa",
+      "note": "Low tone. Like the w in “water”."
+    },
+    {
+      "id": "zha",
+      "kind": "letter",
+      "tibetan": "ཞ",
+      "phonetic": "zha",
+      "wylie": "zha",
+      "note": "Low tone. Sounds like “sha”, said low."
+    },
+    {
+      "id": "za",
+      "kind": "letter",
+      "tibetan": "ཟ",
+      "phonetic": "za",
+      "wylie": "za",
+      "note": "Low tone. Sounds like “sa”, said low."
+    },
+    {
+      "id": "achung",
+      "kind": "letter",
+      "tibetan": "འ",
+      "phonetic": "’a",
+      "wylie": "'a",
+      "note": "Low tone. A plain “a”, said low. Known as a-chung, “small a”."
+    },
+    {
+      "id": "ya",
+      "kind": "letter",
+      "tibetan": "ཡ",
+      "phonetic": "ya",
+      "wylie": "ya",
+      "note": "Low tone. Like the y in “yes”."
+    },
+    {
+      "id": "ra",
+      "kind": "letter",
+      "tibetan": "ར",
+      "phonetic": "ra",
+      "wylie": "ra",
+      "note": "Low tone. A light, quick r."
+    },
+    {
+      "id": "la",
+      "kind": "letter",
+      "tibetan": "ལ",
+      "phonetic": "la",
+      "wylie": "la",
+      "note": "Low tone. Like the l in “love”."
+    },
+    {
+      "id": "sha",
+      "kind": "letter",
+      "tibetan": "ཤ",
+      "phonetic": "sha",
+      "wylie": "sha",
+      "note": "High tone. Like the sh in “shoe”."
+    },
+    {
+      "id": "sa",
+      "kind": "letter",
+      "tibetan": "ས",
+      "phonetic": "sa",
+      "wylie": "sa",
+      "note": "High tone. Like the s in “sun”."
+    },
+    {
+      "id": "ha",
+      "kind": "letter",
+      "tibetan": "ཧ",
+      "phonetic": "ha",
+      "wylie": "ha",
+      "note": "High tone. Like the h in “hat”."
+    },
+    {
+      "id": "a",
+      "kind": "letter",
+      "tibetan": "ཨ",
+      "phonetic": "a",
+      "wylie": "a",
+      "note": "High tone. A plain “a”, said high. Known as a-chen, “big a”."
+    }
+  ]
+}

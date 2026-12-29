@@ -1,0 +1,156 @@
+{
+  "id": "reading",
+  "title": "Reading whole words",
+  "titleTibetan": "ཀློག་སྦྱོང་།",
+  "summary": "Putting syllables together into words and sentences.",
+  "lessons": [
+    {
+      "id": "reading-1",
+      "title": "School words",
+      "intro": [
+        "Read each syllable on its own first, then say the word in one breath."
+      ],
+      "items": [
+        "bod-skad",
+        "bod-pa",
+        "slob-grwa",
+        "dge-rgan",
+        "slob-phrug"
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "Everyday words",
+      "items": [
+        "kha-lag",
+        "me-tog",
+        "chu-tshod",
+        "lag-pa",
+        "rkang-pa"
+      ]
+    },
+    {
+      "id": "reading-3",
+      "title": "First sentences",
+      "intro": [
+        "A sentence ends with a vertical stroke called a shad (།). The verb comes last."
+      ],
+      "items": [
+        "s-nga-bodpa-yin",
+        "s-di-dpecha-red",
+        "s-kho-dgergan-red",
+        "s-ngar-khangpa-yod"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "bod-skad",
+      "kind": "word",
+      "tibetan": "བོད་སྐད",
+      "phonetic": "böke",
+      "wylie": "bod skad",
+      "meaning": "Tibetan language"
+    },
+    {
+      "id": "bod-pa",
+      "kind": "word",
+      "tibetan": "བོད་པ",
+      "phonetic": "böpa",
+      "wylie": "bod pa",
+      "meaning": "Tibetan person"
+    },
+    {
+      "id": "slob-grwa",
+      "kind": "word",
+      "tibetan": "སློབ་གྲྭ",
+      "phonetic": "lapdra",
+      "wylie": "slob grwa",
+      "meaning": "school"
+    },
+    {
+      "id": "dge-rgan",
+      "kind": "word",
+      "tibetan": "དགེ་རྒན",
+      "phonetic": "gegen",
+      "wylie": "dge rgan",
+      "meaning": "teacher"
+    },
+    {
+      "id": "slob-phrug",
+      "kind": "word",
+      "tibetan": "སློབ་ཕྲུག",
+      "phonetic": "laptruk",
+      "wylie": "slob phrug",
+      "meaning": "student"
+    },
+    {
+      "id": "kha-lag",
+      "kind": "word",
+      "tibetan": "ཁ་ལག",
+      "phonetic": "khalak",
+      "wylie": "kha lag",
+      "meaning": "food, meal"
+    },
+    {
+      "id": "me-tog",
+      "kind": "word",
+      "tibetan": "མེ་ཏོག",
+      "phonetic": "metok",
+      "wylie": "me tog",
+      "meaning": "flower"
+    },
+    {
+      "id": "chu-tshod",
+      "kind": "word",
+      "tibetan": "ཆུ་ཚོད",
+      "phonetic": "chhutsö",
+      "wylie": "chu tshod",
+      "meaning": "hour, clock"
+    },
+    {
+      "id": "lag-pa",
+      "kind": "word",
+      "tibetan": "ལག་པ",
+      "phonetic": "lakpa",
+      "wylie": "lag pa",
+      "meaning": "hand"
+    },
+    {
+      "id": "rkang-pa",
+      "kind": "word",
+      "tibetan": "རྐང་པ",
+      "phonetic": "kangpa",
+      "wylie": "rkang pa",
+      "meaning": "foot, leg"
+    },
+    {
+      "id": "s-nga-bodpa-yin",
+      "kind": "phrase",
+      "tibetan": "ང་བོད་པ་ཡིན།",
+      "phonetic": "nga böpa yin",
+      "meaning": "I am Tibetan."
+    },
+    {
+      "id": "s-di-dpecha-red",
+      "kind": "phrase",
+      "tibetan": "འདི་དཔེ་ཆ་རེད།",
+      "phonetic": "di pecha re",
+      "meaning": "This is a book."
+    },
+    {
+      "id": "s-kho-dgergan-red",
+      "kind": "phrase",
+      "tibetan": "ཁོ་དགེ་རྒན་རེད།",
+      "phonetic": "kho gegen re",
+      "meaning": "He is a teacher."
+    },
+    {
+      "id": "s-ngar-khangpa-yod",
+      "kind": "phrase",
+      "tibetan": "ང་ལ་ཁང་པ་ཡོད།",
+      "phonetic": "nga-la khangpa yö",
+      "meaning": "I have a house."
+    }
+  ]
+}

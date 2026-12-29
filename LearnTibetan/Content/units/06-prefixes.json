@@ -1,0 +1,320 @@
+{
+  "id": "prefixes",
+  "title": "The 5 prefixes",
+  "titleTibetan": "སྔོན་འཇུག་ལྔ།",
+  "summary": "Silent letters written before the root letter.",
+  "lessons": [
+    {
+      "id": "prefixes-1",
+      "title": "ག in front",
+      "intro": [
+        "Five letters can be written before the root letter: ག ད བ མ འ. A prefix is never pronounced.",
+        "Like a letter on top, a prefix makes a low breathy root clear, and makes a nasal root high in tone."
+      ],
+      "items": [
+        "gcig",
+        "gnyis",
+        "gsum",
+        "gnam",
+        "gyag"
+      ]
+    },
+    {
+      "id": "prefixes-2",
+      "title": "ད in front",
+      "intro": [
+        "When ད stands before བ, the བ is said as w or disappears: དབང is “wang”, དབུས is “ü”."
+      ],
+      "items": [
+        "dgu",
+        "dngul",
+        "dpe-cha",
+        "dmar-po",
+        "dbang"
+      ]
+    },
+    {
+      "id": "prefixes-3",
+      "title": "བ in front",
+      "items": [
+        "bzhi",
+        "bdun",
+        "brgyad",
+        "bcu",
+        "bkra-shis"
+      ]
+    },
+    {
+      "id": "prefixes-4",
+      "title": "མ in front",
+      "intro": [
+        "With only two letters and no vowel sign, the first letter is the root. So to write a prefix before a bare root, a silent འ is added at the end: མདའ, མཁའ."
+      ],
+      "items": [
+        "mtsho",
+        "mgo",
+        "mda",
+        "mkha",
+        "mtho-po"
+      ]
+    },
+    {
+      "id": "prefixes-5",
+      "title": "འ in front",
+      "items": [
+        "di",
+        "bras",
+        "gro",
+        "brug",
+        "dga"
+      ]
+    },
+    {
+      "id": "prefixes-6",
+      "title": "Everything at once",
+      "intro": [
+        "A full syllable can have up to seven parts: prefix, letter on top, root, letter underneath, vowel, suffix and second suffix. Find the root first, and the rest falls into place."
+      ],
+      "items": [
+        "bsgrubs",
+        "brgya",
+        "bzhugs",
+        "gzugs"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "gcig",
+      "kind": "word",
+      "tibetan": "གཅིག",
+      "phonetic": "chik",
+      "wylie": "gcig",
+      "meaning": "one"
+    },
+    {
+      "id": "gnyis",
+      "kind": "word",
+      "tibetan": "གཉིས",
+      "phonetic": "nyi",
+      "wylie": "gnyis",
+      "meaning": "two"
+    },
+    {
+      "id": "gsum",
+      "kind": "word",
+      "tibetan": "གསུམ",
+      "phonetic": "sum",
+      "wylie": "gsum",
+      "meaning": "three"
+    },
+    {
+      "id": "gnam",
+      "kind": "word",
+      "tibetan": "གནམ",
+      "phonetic": "nam",
+      "wylie": "gnam",
+      "meaning": "sky"
+    },
+    {
+      "id": "gyag",
+      "kind": "word",
+      "tibetan": "གཡག",
+      "phonetic": "yak",
+      "wylie": "g.yag",
+      "meaning": "yak"
+    },
+    {
+      "id": "dgu",
+      "kind": "word",
+      "tibetan": "དགུ",
+      "phonetic": "gu",
+      "wylie": "dgu",
+      "meaning": "nine"
+    },
+    {
+      "id": "dngul",
+      "kind": "word",
+      "tibetan": "དངུལ",
+      "phonetic": "ngül",
+      "wylie": "dngul",
+      "meaning": "money, silver"
+    },
+    {
+      "id": "dpe-cha",
+      "kind": "word",
+      "tibetan": "དཔེ་ཆ",
+      "phonetic": "pecha",
+      "wylie": "dpe cha",
+      "meaning": "book, scripture"
+    },
+    {
+      "id": "dmar-po",
+      "kind": "word",
+      "tibetan": "དམར་པོ",
+      "phonetic": "marpo",
+      "wylie": "dmar po",
+      "meaning": "red"
+    },
+    {
+      "id": "dbang",
+      "kind": "word",
+      "tibetan": "དབང",
+      "phonetic": "wang",
+      "wylie": "dbang",
+      "meaning": "power"
+    },
+    {
+      "id": "bzhi",
+      "kind": "word",
+      "tibetan": "བཞི",
+      "phonetic": "zhi",
+      "wylie": "bzhi",
+      "meaning": "four"
+    },
+    {
+      "id": "bdun",
+      "kind": "word",
+      "tibetan": "བདུན",
+      "phonetic": "dün",
+      "wylie": "bdun",
+      "meaning": "seven"
+    },
+    {
+      "id": "brgyad",
+      "kind": "word",
+      "tibetan": "བརྒྱད",
+      "phonetic": "gye",
+      "wylie": "brgyad",
+      "meaning": "eight"
+    },
+    {
+      "id": "bcu",
+      "kind": "word",
+      "tibetan": "བཅུ",
+      "phonetic": "chu",
+      "wylie": "bcu",
+      "meaning": "ten"
+    },
+    {
+      "id": "bkra-shis",
+      "kind": "word",
+      "tibetan": "བཀྲ་ཤིས",
+      "phonetic": "tashi",
+      "wylie": "bkra shis",
+      "meaning": "good fortune"
+    },
+    {
+      "id": "mtsho",
+      "kind": "word",
+      "tibetan": "མཚོ",
+      "phonetic": "tsho",
+      "wylie": "mtsho",
+      "meaning": "lake"
+    },
+    {
+      "id": "mgo",
+      "kind": "word",
+      "tibetan": "མགོ",
+      "phonetic": "go",
+      "wylie": "mgo",
+      "meaning": "head"
+    },
+    {
+      "id": "mda",
+      "kind": "word",
+      "tibetan": "མདའ",
+      "phonetic": "da",
+      "wylie": "mda'",
+      "meaning": "arrow"
+    },
+    {
+      "id": "mkha",
+      "kind": "word",
+      "tibetan": "མཁའ",
+      "phonetic": "kha",
+      "wylie": "mkha'",
+      "meaning": "sky, space"
+    },
+    {
+      "id": "mtho-po",
+      "kind": "word",
+      "tibetan": "མཐོ་པོ",
+      "phonetic": "thopo",
+      "wylie": "mtho po",
+      "meaning": "high, tall"
+    },
+    {
+      "id": "di",
+      "kind": "word",
+      "tibetan": "འདི",
+      "phonetic": "di",
+      "wylie": "'di",
+      "meaning": "this"
+    },
+    {
+      "id": "bras",
+      "kind": "word",
+      "tibetan": "འབྲས",
+      "phonetic": "dre",
+      "wylie": "'bras",
+      "meaning": "rice"
+    },
+    {
+      "id": "gro",
+      "kind": "word",
+      "tibetan": "འགྲོ",
+      "phonetic": "dro",
+      "wylie": "'gro",
+      "meaning": "to go"
+    },
+    {
+      "id": "brug",
+      "kind": "word",
+      "tibetan": "འབྲུག",
+      "phonetic": "druk",
+      "wylie": "'brug",
+      "meaning": "dragon; Bhutan"
+    },
+    {
+      "id": "dga",
+      "kind": "word",
+      "tibetan": "དགའ",
+      "phonetic": "ga",
+      "wylie": "dga'",
+      "meaning": "to like; joy"
+    },
+    {
+      "id": "bsgrubs",
+      "kind": "word",
+      "tibetan": "བསྒྲུབས",
+      "phonetic": "drup",
+      "wylie": "bsgrubs",
+      "meaning": "accomplished"
+    },
+    {
+      "id": "brgya",
+      "kind": "word",
+      "tibetan": "བརྒྱ",
+      "phonetic": "gya",
+      "wylie": "brgya",
+      "meaning": "hundred"
+    },
+    {
+      "id": "bzhugs",
+      "kind": "word",
+      "tibetan": "བཞུགས",
+      "phonetic": "zhuk",
+      "wylie": "bzhugs",
+      "meaning": "to sit, to stay (polite)"
+    },
+    {
+      "id": "gzugs",
+      "kind": "word",
+      "tibetan": "གཟུགས",
+      "phonetic": "zuk",
+      "wylie": "gzugs",
+      "meaning": "body, form"
+    }
+  ]
+}

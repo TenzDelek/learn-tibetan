@@ -1,0 +1,219 @@
+{
+  "id": "subscripts",
+  "title": "Letters underneath",
+  "titleTibetan": "འདོགས་ཅན་བཞི།",
+  "summary": "ཡ ར ལ and ཝ hanging below the root letter.",
+  "lessons": [
+    {
+      "id": "subscripts-1",
+      "title": "ཡ underneath",
+      "intro": [
+        "Four letters can hang below a root letter: ཡ, ར, ལ and ཝ.",
+        "ཡ below adds a y sound: ཀྱ is “kya”. Below པ ཕ བ མ the sound changes completely: པྱ “cha”, ཕྱ “chha”, བྱ “ja”, མྱ “nya”."
+      ],
+      "items": [
+        "khyi",
+        "bya",
+        "phyi",
+        "byed",
+        "khyed-rang"
+      ]
+    },
+    {
+      "id": "subscripts-2",
+      "title": "ར underneath",
+      "intro": [
+        "ར below turns most letters into a sound made with the tongue curled back: ཀྲ and པྲ are “tra”, ཁྲ and ཕྲ are “thra”, གྲ and བྲ are “dra”."
+      ],
+      "items": [
+        "gri",
+        "khrag",
+        "drug",
+        "khrom",
+        "brag"
+      ]
+    },
+    {
+      "id": "subscripts-3",
+      "title": "ལ and ཝ underneath",
+      "intro": [
+        "With ལ below, only the “la” is heard, in a high tone. ཟླ is the exception: it is said “da”.",
+        "A small triangle below is ཝ. It does not change the sound."
+      ],
+      "items": [
+        "bla-ma",
+        "zla-ba",
+        "glu",
+        "glog",
+        "tshwa"
+      ]
+    },
+    {
+      "id": "subscripts-4",
+      "title": "Three letters in a stack",
+      "intro": [
+        "A root letter can have a letter on top and a letter underneath at the same time. The root is the one in the middle."
+      ],
+      "items": [
+        "sgra",
+        "sprin",
+        "skyid-po",
+        "sgrol-ma"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "khyi",
+      "kind": "word",
+      "tibetan": "ཁྱི",
+      "phonetic": "khyi",
+      "wylie": "khyi",
+      "meaning": "dog"
+    },
+    {
+      "id": "bya",
+      "kind": "word",
+      "tibetan": "བྱ",
+      "phonetic": "ja",
+      "wylie": "bya",
+      "meaning": "bird"
+    },
+    {
+      "id": "phyi",
+      "kind": "word",
+      "tibetan": "ཕྱི",
+      "phonetic": "chhi",
+      "wylie": "phyi",
+      "meaning": "outside"
+    },
+    {
+      "id": "byed",
+      "kind": "word",
+      "tibetan": "བྱེད",
+      "phonetic": "je",
+      "wylie": "byed",
+      "meaning": "to do"
+    },
+    {
+      "id": "khyed-rang",
+      "kind": "word",
+      "tibetan": "ཁྱེད་རང",
+      "phonetic": "khyerang",
+      "wylie": "khyed rang",
+      "meaning": "you (polite)"
+    },
+    {
+      "id": "gri",
+      "kind": "word",
+      "tibetan": "གྲི",
+      "phonetic": "dri",
+      "wylie": "gri",
+      "meaning": "knife"
+    },
+    {
+      "id": "khrag",
+      "kind": "word",
+      "tibetan": "ཁྲག",
+      "phonetic": "thrak",
+      "wylie": "khrag",
+      "meaning": "blood"
+    },
+    {
+      "id": "drug",
+      "kind": "word",
+      "tibetan": "དྲུག",
+      "phonetic": "druk",
+      "wylie": "drug",
+      "meaning": "six"
+    },
+    {
+      "id": "khrom",
+      "kind": "word",
+      "tibetan": "ཁྲོམ",
+      "phonetic": "throm",
+      "wylie": "khrom",
+      "meaning": "market"
+    },
+    {
+      "id": "brag",
+      "kind": "word",
+      "tibetan": "བྲག",
+      "phonetic": "drak",
+      "wylie": "brag",
+      "meaning": "rock, cliff"
+    },
+    {
+      "id": "bla-ma",
+      "kind": "word",
+      "tibetan": "བླ་མ",
+      "phonetic": "lama",
+      "wylie": "bla ma",
+      "meaning": "lama, teacher"
+    },
+    {
+      "id": "zla-ba",
+      "kind": "word",
+      "tibetan": "ཟླ་བ",
+      "phonetic": "dawa",
+      "wylie": "zla ba",
+      "meaning": "moon, month"
+    },
+    {
+      "id": "glu",
+      "kind": "word",
+      "tibetan": "གླུ",
+      "phonetic": "lu",
+      "wylie": "glu",
+      "meaning": "song"
+    },
+    {
+      "id": "glog",
+      "kind": "word",
+      "tibetan": "གློག",
+      "phonetic": "lok",
+      "wylie": "glog",
+      "meaning": "electricity"
+    },
+    {
+      "id": "tshwa",
+      "kind": "word",
+      "tibetan": "ཚྭ",
+      "phonetic": "tsha",
+      "wylie": "tshwa",
+      "meaning": "salt"
+    },
+    {
+      "id": "sgra",
+      "kind": "word",
+      "tibetan": "སྒྲ",
+      "phonetic": "dra",
+      "wylie": "sgra",
+      "meaning": "sound"
+    },
+    {
+      "id": "sprin",
+      "kind": "word",
+      "tibetan": "སྤྲིན",
+      "phonetic": "trin",
+      "wylie": "sprin",
+      "meaning": "cloud"
+    },
+    {
+      "id": "skyid-po",
+      "kind": "word",
+      "tibetan": "སྐྱིད་པོ",
+      "phonetic": "kyipo",
+      "wylie": "skyid po",
+      "meaning": "happy, pleasant"
+    },
+    {
+      "id": "sgrol-ma",
+      "kind": "word",
+      "tibetan": "སྒྲོལ་མ",
+      "phonetic": "drölma",
+      "wylie": "sgrol ma",
+      "meaning": "Tara"
+    }
+  ]
+}

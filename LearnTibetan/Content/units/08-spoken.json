@@ -1,0 +1,292 @@
+{
+  "id": "spoken",
+  "title": "Everyday Tibetan",
+  "titleTibetan": "ཁ་སྐད།",
+  "summary": "Greetings, names, family, numbers and food in spoken Lhasa Tibetan.",
+  "spoken": true,
+  "lessons": [
+    {
+      "id": "spoken-1",
+      "title": "Greetings",
+      "items": [
+        "p-tashi-delek",
+        "p-thukje-che",
+        "p-gongdak",
+        "p-kaler-phep",
+        "p-kaler-zhuk"
+      ]
+    },
+    {
+      "id": "spoken-2",
+      "title": "How are you?",
+      "items": [
+        "p-how-are-you",
+        "p-i-am-well",
+        "p-and-you",
+        "p-la-so"
+      ]
+    },
+    {
+      "id": "spoken-3",
+      "title": "Names and places",
+      "items": [
+        "p-your-name",
+        "p-my-name",
+        "p-where-from",
+        "p-from-tibet"
+      ]
+    },
+    {
+      "id": "spoken-4",
+      "title": "Family",
+      "items": [
+        "a-ma-lags",
+        "pa-lags",
+        "a-cag",
+        "co-co",
+        "grogs-po"
+      ]
+    },
+    {
+      "id": "spoken-5",
+      "title": "Numbers 1 to 5",
+      "items": [
+        "gcig",
+        "gnyis",
+        "gsum",
+        "bzhi",
+        "lnga"
+      ]
+    },
+    {
+      "id": "spoken-6",
+      "title": "Numbers 6 to 10",
+      "items": [
+        "drug",
+        "bdun",
+        "brgyad",
+        "dgu",
+        "bcu"
+      ]
+    },
+    {
+      "id": "spoken-7",
+      "title": "Yes, no and understanding",
+      "items": [
+        "p-ma-re",
+        "p-me",
+        "p-hako-song",
+        "p-hako-masong",
+        "p-say-again"
+      ]
+    },
+    {
+      "id": "spoken-8",
+      "title": "Food and drink",
+      "items": [
+        "mog-mog",
+        "thug-pa",
+        "p-zhimpo-du",
+        "p-ja-cho"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "p-tashi-delek",
+      "kind": "phrase",
+      "tibetan": "བཀྲ་ཤིས་བདེ་ལེགས།",
+      "phonetic": "tashi delek",
+      "meaning": "Hello (good fortune and wellbeing)"
+    },
+    {
+      "id": "p-thukje-che",
+      "kind": "phrase",
+      "tibetan": "ཐུགས་རྗེ་ཆེ།",
+      "phonetic": "thukje chhe",
+      "meaning": "Thank you"
+    },
+    {
+      "id": "p-gongdak",
+      "kind": "phrase",
+      "tibetan": "དགོངས་དག",
+      "phonetic": "gongdak",
+      "meaning": "Sorry; excuse me"
+    },
+    {
+      "id": "p-kaler-phep",
+      "kind": "phrase",
+      "tibetan": "ག་ལེར་ཕེབས།",
+      "phonetic": "kaler phep",
+      "meaning": "Goodbye (to someone leaving)"
+    },
+    {
+      "id": "p-kaler-zhuk",
+      "kind": "phrase",
+      "tibetan": "ག་ལེར་བཞུགས།",
+      "phonetic": "kaler zhuk",
+      "meaning": "Goodbye (to someone staying)"
+    },
+    {
+      "id": "p-how-are-you",
+      "kind": "phrase",
+      "tibetan": "ཁྱེད་རང་སྐུ་གཟུགས་བདེ་པོ་ཡིན་པས།",
+      "phonetic": "khyerang kuzuk depo yinpe",
+      "meaning": "How are you?"
+    },
+    {
+      "id": "p-i-am-well",
+      "kind": "phrase",
+      "tibetan": "ང་བདེ་པོ་ཡིན།",
+      "phonetic": "nga depo yin",
+      "meaning": "I am well."
+    },
+    {
+      "id": "p-and-you",
+      "kind": "phrase",
+      "tibetan": "ཁྱེད་རང་ཡང་།",
+      "phonetic": "khyerang yang",
+      "meaning": "And you?"
+    },
+    {
+      "id": "p-la-so",
+      "kind": "phrase",
+      "tibetan": "ལགས་སོ།",
+      "phonetic": "la so",
+      "meaning": "Yes; all right (polite)"
+    },
+    {
+      "id": "p-your-name",
+      "kind": "phrase",
+      "tibetan": "ཁྱེད་རང་གི་མཚན་ལ་ག་རེ་ཞུ་གི་ཡོད།",
+      "phonetic": "khyerang-gi tshen-la kare zhu-gi yö",
+      "meaning": "What is your name? (polite)"
+    },
+    {
+      "id": "p-my-name",
+      "kind": "phrase",
+      "tibetan": "ངའི་མིང་ལ་སྒྲོལ་མ་ཟེར་གྱི་ཡོད།",
+      "phonetic": "nge ming-la Drölma ser-gi yö",
+      "meaning": "My name is Drölma."
+    },
+    {
+      "id": "p-where-from",
+      "kind": "phrase",
+      "tibetan": "ཁྱེད་རང་ག་ནས་ཡིན།",
+      "phonetic": "khyerang kane yin",
+      "meaning": "Where are you from?"
+    },
+    {
+      "id": "p-from-tibet",
+      "kind": "phrase",
+      "tibetan": "ང་བོད་ནས་ཡིན།",
+      "phonetic": "nga bö-ne yin",
+      "meaning": "I am from Tibet."
+    },
+    {
+      "id": "a-ma-lags",
+      "kind": "word",
+      "tibetan": "ཨ་མ་ལགས",
+      "phonetic": "ama-la",
+      "wylie": "a ma lags",
+      "meaning": "mother (polite)"
+    },
+    {
+      "id": "pa-lags",
+      "kind": "word",
+      "tibetan": "པ་ལགས",
+      "phonetic": "pa-la",
+      "wylie": "pa lags",
+      "meaning": "father (polite)"
+    },
+    {
+      "id": "a-cag",
+      "kind": "word",
+      "tibetan": "ཨ་ཅག",
+      "phonetic": "achak",
+      "wylie": "a cag",
+      "meaning": "elder sister"
+    },
+    {
+      "id": "co-co",
+      "kind": "word",
+      "tibetan": "ཅོ་ཅོ",
+      "phonetic": "chocho",
+      "wylie": "co co",
+      "meaning": "elder brother"
+    },
+    {
+      "id": "grogs-po",
+      "kind": "word",
+      "tibetan": "གྲོགས་པོ",
+      "phonetic": "drokpo",
+      "wylie": "grogs po",
+      "meaning": "friend"
+    },
+    {
+      "id": "p-ma-re",
+      "kind": "phrase",
+      "tibetan": "མ་རེད།",
+      "phonetic": "ma re",
+      "meaning": "It is not."
+    },
+    {
+      "id": "p-me",
+      "kind": "phrase",
+      "tibetan": "མེད།",
+      "phonetic": "me",
+      "meaning": "There isn’t; I don’t have."
+    },
+    {
+      "id": "p-hako-song",
+      "kind": "phrase",
+      "tibetan": "ཧ་གོ་སོང་།",
+      "phonetic": "hako song",
+      "meaning": "I understood."
+    },
+    {
+      "id": "p-hako-masong",
+      "kind": "phrase",
+      "tibetan": "ཧ་གོ་མ་སོང་།",
+      "phonetic": "hako masong",
+      "meaning": "I didn’t understand."
+    },
+    {
+      "id": "p-say-again",
+      "kind": "phrase",
+      "tibetan": "ཡང་བསྐྱར་གསུང་རོགས།",
+      "phonetic": "yangkyar sung ro",
+      "meaning": "Please say it again."
+    },
+    {
+      "id": "mog-mog",
+      "kind": "word",
+      "tibetan": "མོག་མོག",
+      "phonetic": "momo",
+      "wylie": "mog mog",
+      "meaning": "momo dumplings"
+    },
+    {
+      "id": "thug-pa",
+      "kind": "word",
+      "tibetan": "ཐུག་པ",
+      "phonetic": "thukpa",
+      "wylie": "thug pa",
+      "meaning": "noodle soup"
+    },
+    {
+      "id": "p-zhimpo-du",
+      "kind": "phrase",
+      "tibetan": "ཞིམ་པོ་འདུག",
+      "phonetic": "zhimpo du",
+      "meaning": "It’s delicious."
+    },
+    {
+      "id": "p-ja-cho",
+      "kind": "phrase",
+      "tibetan": "ཇ་མཆོད།",
+      "phonetic": "ja chhö",
+      "meaning": "Please have some tea. (polite)"
+    }
+  ]
+}

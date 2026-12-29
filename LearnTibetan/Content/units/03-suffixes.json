@@ -1,0 +1,292 @@
+{
+  "id": "suffixes",
+  "title": "The 10 suffixes",
+  "titleTibetan": "རྗེས་འཇུག་བཅུ།",
+  "summary": "Letters that come after the root letter, and how they change its sound.",
+  "lessons": [
+    {
+      "id": "suffixes-1",
+      "title": "ག and ང",
+      "intro": [
+        "Ten letters can follow the root letter: ག ང ད ན བ མ འ ར ལ ས. A suffix has no vowel of its own.",
+        "ག ends the syllable with a short, clipped k. ང ends it with ng."
+      ],
+      "items": [
+        "mig",
+        "lug",
+        "shing",
+        "ming",
+        "khang-pa"
+      ]
+    },
+    {
+      "id": "suffixes-2",
+      "title": "ད and ན",
+      "intro": [
+        "ད is silent, but it changes the vowel before it: a becomes e, o becomes ö, u becomes ü.",
+        "ན is said as n, and changes the vowel in the same way."
+      ],
+      "items": [
+        "yod",
+        "bod",
+        "red",
+        "yin",
+        "lan"
+      ]
+    },
+    {
+      "id": "suffixes-3",
+      "title": "བ and མ",
+      "intro": [
+        "བ ends the syllable with a short p. མ ends it with m. Neither changes the vowel."
+      ],
+      "items": [
+        "khab",
+        "nub",
+        "lam",
+        "nam",
+        "zam-pa"
+      ]
+    },
+    {
+      "id": "suffixes-4",
+      "title": "འ ར ལ ས",
+      "intro": [
+        "ར makes the vowel longer. ལ and ས are silent and change the vowel, like ད.",
+        "འ as a suffix is silent. It only shows which letter is the root, as you will see with prefixes."
+      ],
+      "items": [
+        "shar",
+        "bal",
+        "yul",
+        "las",
+        "chos",
+        "dus"
+      ]
+    },
+    {
+      "id": "suffixes-5",
+      "title": "The second suffix ས",
+      "intro": [
+        "After the suffixes ག ང བ མ, one more letter can follow: ས. It is silent."
+      ],
+      "items": [
+        "nags",
+        "gangs",
+        "khams",
+        "thabs",
+        "legs"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "mig",
+      "kind": "word",
+      "tibetan": "མིག",
+      "phonetic": "mik",
+      "wylie": "mig",
+      "meaning": "eye"
+    },
+    {
+      "id": "lug",
+      "kind": "word",
+      "tibetan": "ལུག",
+      "phonetic": "luk",
+      "wylie": "lug",
+      "meaning": "sheep"
+    },
+    {
+      "id": "shing",
+      "kind": "word",
+      "tibetan": "ཤིང",
+      "phonetic": "shing",
+      "wylie": "shing",
+      "meaning": "tree, wood"
+    },
+    {
+      "id": "ming",
+      "kind": "word",
+      "tibetan": "མིང",
+      "phonetic": "ming",
+      "wylie": "ming",
+      "meaning": "name"
+    },
+    {
+      "id": "khang-pa",
+      "kind": "word",
+      "tibetan": "ཁང་པ",
+      "phonetic": "khangpa",
+      "wylie": "khang pa",
+      "meaning": "house"
+    },
+    {
+      "id": "yod",
+      "kind": "word",
+      "tibetan": "ཡོད",
+      "phonetic": "yö",
+      "wylie": "yod",
+      "meaning": "there is; to have"
+    },
+    {
+      "id": "bod",
+      "kind": "word",
+      "tibetan": "བོད",
+      "phonetic": "bö",
+      "wylie": "bod",
+      "meaning": "Tibet"
+    },
+    {
+      "id": "red",
+      "kind": "word",
+      "tibetan": "རེད",
+      "phonetic": "re",
+      "wylie": "red",
+      "meaning": "is, are"
+    },
+    {
+      "id": "yin",
+      "kind": "word",
+      "tibetan": "ཡིན",
+      "phonetic": "yin",
+      "wylie": "yin",
+      "meaning": "am, is"
+    },
+    {
+      "id": "lan",
+      "kind": "word",
+      "tibetan": "ལན",
+      "phonetic": "len",
+      "wylie": "lan",
+      "meaning": "answer"
+    },
+    {
+      "id": "khab",
+      "kind": "word",
+      "tibetan": "ཁབ",
+      "phonetic": "khap",
+      "wylie": "khab",
+      "meaning": "needle"
+    },
+    {
+      "id": "nub",
+      "kind": "word",
+      "tibetan": "ནུབ",
+      "phonetic": "nup",
+      "wylie": "nub",
+      "meaning": "west"
+    },
+    {
+      "id": "lam",
+      "kind": "word",
+      "tibetan": "ལམ",
+      "phonetic": "lam",
+      "wylie": "lam",
+      "meaning": "road, path"
+    },
+    {
+      "id": "nam",
+      "kind": "word",
+      "tibetan": "ནམ",
+      "phonetic": "nam",
+      "wylie": "nam",
+      "meaning": "when"
+    },
+    {
+      "id": "zam-pa",
+      "kind": "word",
+      "tibetan": "ཟམ་པ",
+      "phonetic": "zampa",
+      "wylie": "zam pa",
+      "meaning": "bridge"
+    },
+    {
+      "id": "shar",
+      "kind": "word",
+      "tibetan": "ཤར",
+      "phonetic": "shar",
+      "wylie": "shar",
+      "meaning": "east"
+    },
+    {
+      "id": "bal",
+      "kind": "word",
+      "tibetan": "བལ",
+      "phonetic": "bel",
+      "wylie": "bal",
+      "meaning": "wool"
+    },
+    {
+      "id": "yul",
+      "kind": "word",
+      "tibetan": "ཡུལ",
+      "phonetic": "yül",
+      "wylie": "yul",
+      "meaning": "country, place"
+    },
+    {
+      "id": "las",
+      "kind": "word",
+      "tibetan": "ལས",
+      "phonetic": "le",
+      "wylie": "las",
+      "meaning": "work, action"
+    },
+    {
+      "id": "chos",
+      "kind": "word",
+      "tibetan": "ཆོས",
+      "phonetic": "chhö",
+      "wylie": "chos",
+      "meaning": "Dharma"
+    },
+    {
+      "id": "dus",
+      "kind": "word",
+      "tibetan": "དུས",
+      "phonetic": "dü",
+      "wylie": "dus",
+      "meaning": "time"
+    },
+    {
+      "id": "nags",
+      "kind": "word",
+      "tibetan": "ནགས",
+      "phonetic": "nak",
+      "wylie": "nags",
+      "meaning": "forest"
+    },
+    {
+      "id": "gangs",
+      "kind": "word",
+      "tibetan": "གངས",
+      "phonetic": "gang",
+      "wylie": "gangs",
+      "meaning": "snow"
+    },
+    {
+      "id": "khams",
+      "kind": "word",
+      "tibetan": "ཁམས",
+      "phonetic": "kham",
+      "wylie": "khams",
+      "meaning": "Kham"
+    },
+    {
+      "id": "thabs",
+      "kind": "word",
+      "tibetan": "ཐབས",
+      "phonetic": "thap",
+      "wylie": "thabs",
+      "meaning": "method, way"
+    },
+    {
+      "id": "legs",
+      "kind": "word",
+      "tibetan": "ལེགས",
+      "phonetic": "lek",
+      "wylie": "legs",
+      "meaning": "good"
+    }
+  ]
+}

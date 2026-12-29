@@ -1,0 +1,225 @@
+{
+  "id": "superscripts",
+  "title": "Letters on top",
+  "titleTibetan": "མགོ་ཅན་གསུམ།",
+  "summary": "ར ལ and ས stacked above the root letter, and how to find the root.",
+  "lessons": [
+    {
+      "id": "superscripts-1",
+      "title": "ར on top",
+      "intro": [
+        "Three letters can be stacked on top of a root letter: ར, ལ and ས. The letter underneath is the root, and it is the one you say.",
+        "The letter on top is silent. It makes a low breathy root (ག ཇ ད བ ཛ) a clear g, j, d, b or dz, and it makes a nasal root high in tone."
+      ],
+      "items": [
+        "rta",
+        "rdo",
+        "rma",
+        "rje",
+        "rnga"
+      ]
+    },
+    {
+      "id": "superscripts-2",
+      "title": "ལ on top",
+      "intro": [
+        "ལ on top works the same way. ལྷ is the exception: both letters are heard, as “lha”."
+      ],
+      "items": [
+        "lnga",
+        "lha",
+        "lcags",
+        "lta",
+        "ljang-khu"
+      ]
+    },
+    {
+      "id": "superscripts-3",
+      "title": "ས on top",
+      "items": [
+        "skad",
+        "sgo",
+        "sna",
+        "sman",
+        "skar-ma"
+      ]
+    },
+    {
+      "id": "superscripts-4",
+      "title": "Finding the root letter",
+      "intro": [
+        "The root letter is the one that carries the sound and the one you look up in a dictionary.",
+        "If a letter has another stacked on top of it, or carries a vowel sign, it is the root."
+      ],
+      "items": [
+        "rdul",
+        "sdod",
+        "sgam",
+        "rgas",
+        "ston"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "rta",
+      "kind": "word",
+      "tibetan": "རྟ",
+      "phonetic": "ta",
+      "wylie": "rta",
+      "meaning": "horse"
+    },
+    {
+      "id": "rdo",
+      "kind": "word",
+      "tibetan": "རྡོ",
+      "phonetic": "do",
+      "wylie": "rdo",
+      "meaning": "stone"
+    },
+    {
+      "id": "rma",
+      "kind": "word",
+      "tibetan": "རྨ",
+      "phonetic": "ma",
+      "wylie": "rma",
+      "meaning": "wound"
+    },
+    {
+      "id": "rje",
+      "kind": "word",
+      "tibetan": "རྗེ",
+      "phonetic": "je",
+      "wylie": "rje",
+      "meaning": "lord"
+    },
+    {
+      "id": "rnga",
+      "kind": "word",
+      "tibetan": "རྔ",
+      "phonetic": "nga",
+      "wylie": "rnga",
+      "meaning": "drum"
+    },
+    {
+      "id": "lnga",
+      "kind": "word",
+      "tibetan": "ལྔ",
+      "phonetic": "nga",
+      "wylie": "lnga",
+      "meaning": "five"
+    },
+    {
+      "id": "lha",
+      "kind": "word",
+      "tibetan": "ལྷ",
+      "phonetic": "lha",
+      "wylie": "lha",
+      "meaning": "god, deity"
+    },
+    {
+      "id": "lcags",
+      "kind": "word",
+      "tibetan": "ལྕགས",
+      "phonetic": "chak",
+      "wylie": "lcags",
+      "meaning": "iron"
+    },
+    {
+      "id": "lta",
+      "kind": "word",
+      "tibetan": "ལྟ",
+      "phonetic": "ta",
+      "wylie": "lta",
+      "meaning": "to look"
+    },
+    {
+      "id": "ljang-khu",
+      "kind": "word",
+      "tibetan": "ལྗང་ཁུ",
+      "phonetic": "jangkhu",
+      "wylie": "ljang khu",
+      "meaning": "green"
+    },
+    {
+      "id": "skad",
+      "kind": "word",
+      "tibetan": "སྐད",
+      "phonetic": "ke",
+      "wylie": "skad",
+      "meaning": "language, voice"
+    },
+    {
+      "id": "sgo",
+      "kind": "word",
+      "tibetan": "སྒོ",
+      "phonetic": "go",
+      "wylie": "sgo",
+      "meaning": "door"
+    },
+    {
+      "id": "sna",
+      "kind": "word",
+      "tibetan": "སྣ",
+      "phonetic": "na",
+      "wylie": "sna",
+      "meaning": "nose"
+    },
+    {
+      "id": "sman",
+      "kind": "word",
+      "tibetan": "སྨན",
+      "phonetic": "men",
+      "wylie": "sman",
+      "meaning": "medicine"
+    },
+    {
+      "id": "skar-ma",
+      "kind": "word",
+      "tibetan": "སྐར་མ",
+      "phonetic": "karma",
+      "wylie": "skar ma",
+      "meaning": "star"
+    },
+    {
+      "id": "rdul",
+      "kind": "word",
+      "tibetan": "རྡུལ",
+      "phonetic": "dül",
+      "wylie": "rdul",
+      "meaning": "dust"
+    },
+    {
+      "id": "sdod",
+      "kind": "word",
+      "tibetan": "སྡོད",
+      "phonetic": "dö",
+      "wylie": "sdod",
+      "meaning": "to stay, to sit"
+    },
+    {
+      "id": "sgam",
+      "kind": "word",
+      "tibetan": "སྒམ",
+      "phonetic": "gam",
+      "wylie": "sgam",
+      "meaning": "box"
+    },
+    {
+      "id": "rgas",
+      "kind": "word",
+      "tibetan": "རྒས",
+      "phonetic": "ge",
+      "wylie": "rgas",
+      "meaning": "grown old"
+    },
+    {
+      "id": "ston",
+      "kind": "word",
+      "tibetan": "སྟོན",
+      "phonetic": "tön",
+      "wylie": "ston",
+      "meaning": "to show, to teach"
+    }
+  ]
+}
