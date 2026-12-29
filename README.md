@@ -78,7 +78,7 @@ The bundle id in `project.yml` (`app.learntibetan.LearnTibetan`) is a placeholde
 | `LearnTibetan/Resources/Fonts` | Noto Serif Tibetan |
 | `LearnTibetan/Resources/Assets.xcassets` | App icon and the sticker illustrations |
 | `design/stickers` | Source for each sticker (a JSON spec and the SVG built from it), and `sync-assets.sh` to copy the SVGs into the asset catalog |
-| `design/app-icon` | The script that draws the app icon |
+| `design/app-icon` | The kid drawn for the app icon (a sticker spec and its SVG) and the script that places it on the brand gradient |
 | `Packages/TibetanCore` | The logic with no user interface: syllable parser, course loading, exercise generation, review scheduling, streak rules, stroke matching |
 | `docs/research` | Research behind the feature choices, with sources |
 
