@@ -12,9 +12,9 @@
   "rough": 0.9,
   "parts": [
     {
-      "base": "#2f6bff",
+      "base": "#43A5FF",
       "palette": {
-        "halo": "#9dbcff"
+        "halo": "#9DD3FF"
       },
       "outline": 5,
       "shape": {
@@ -88,11 +88,11 @@
       "base": "#ffffff",
       "fringe": 0,
       "palette": {
-        "outline1": "#8c9dbf",
-        "outline2": "#7386ad",
-        "shadow1": "#eef2f9",
-        "shadow2": "#dde5f1",
-        "shadow3": "#cbd6e8",
+        "outline1": "#8CA9BF",
+        "outline2": "#7394AD",
+        "shadow1": "#EEF5F9",
+        "shadow2": "#DDEAF1",
+        "shadow3": "#CBDDE8",
         "halo": "#ffffff"
       },
       "outline": 5,

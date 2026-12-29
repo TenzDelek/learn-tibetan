@@ -40,10 +40,10 @@
       "accent": false
     },
     {
-      "base": "#2449bd",
+      "base": "#2777CE",
       "outline": 5,
       "palette": {
-        "halo": "#6f93ec"
+        "halo": "#81BAEE"
       },
       "shape": {
         "poly": [
@@ -126,11 +126,11 @@
       "outline": 5,
       "fringe": 0,
       "palette": {
-        "outline1": "#7ea6ea",
-        "outline2": "#5c8be0",
-        "shadow1": "#eaf3ff",
-        "shadow2": "#d5e6ff",
-        "shadow3": "#bfd8fb",
+        "outline1": "#7EBFEA",
+        "outline2": "#6DB3E3",
+        "shadow1": "#EAF8FF",
+        "shadow2": "#D5F0FF",
+        "shadow3": "#BFE6FB",
         "halo": "#ffffff"
       },
       "shape": {
@@ -173,7 +173,7 @@
       "accent": false
     },
     {
-      "base": "#2f6bff",
+      "base": "#43A5FF",
       "outline": 6,
       "shape": {
         "poly": [
@@ -309,11 +309,11 @@
       "outline": 6,
       "fringe": 0,
       "palette": {
-        "outline1": "#7ea6ea",
-        "outline2": "#5c8be0",
-        "shadow1": "#eaf3ff",
-        "shadow2": "#d5e6ff",
-        "shadow3": "#bfd8fb",
+        "outline1": "#7EBFEA",
+        "outline2": "#6DB3E3",
+        "shadow1": "#EAF8FF",
+        "shadow2": "#D5F0FF",
+        "shadow3": "#BFE6FB",
         "halo": "#ffffff"
       },
       "shape": {

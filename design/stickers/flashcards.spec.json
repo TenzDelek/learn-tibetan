@@ -134,7 +134,7 @@
       "accent": false
     },
     {
-      "base": "#2f6bff",
+      "base": "#43A5FF",
       "outline": 5,
       "shape": {
         "poly": [
@@ -257,14 +257,14 @@
       "accent": false
     },
     {
-      "base": "#f4f9ff",
+      "base": "#F4FCFF",
       "outline": 5,
       "palette": {
-        "outline1": "#6f9be6",
-        "outline2": "#4f7fdb",
-        "shadow1": "#e3eeff",
-        "shadow2": "#cfe2ff",
-        "shadow3": "#b9d4fb",
+        "outline1": "#80BFE9",
+        "outline2": "#60A9DE",
+        "shadow1": "#E3F5FF",
+        "shadow2": "#CFEDFF",
+        "shadow3": "#B9E3FB",
         "halo": "#ffffff"
       },
       "shape": {
@@ -367,7 +367,7 @@
       "accent": false
     },
     {
-      "base": "#2f6bff",
+      "base": "#43A5FF",
       "outline": 3,
       "shape": {
         "stroke": [
@@ -388,7 +388,7 @@
   ],
   "details": [
     {
-      "fill": "#8ccbff",
+      "fill": "#8CCBFF",
       "shape": {
         "stroke": [
           [
@@ -405,7 +405,7 @@
       }
     },
     {
-      "fill": "#8ccbff",
+      "fill": "#8CCBFF",
       "shape": {
         "stroke": [
           [

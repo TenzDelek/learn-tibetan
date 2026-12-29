@@ -4,26 +4,27 @@ import SwiftUI
 enum Theme {
     // MARK: Brand
 
-    /// The darkest brand blue: the start of the gradient.
-    static let deep = Color(red: 0.09, green: 0.22, blue: 0.62)
+    /// The brand is a sky blue leaning towards cyan. This is its deepest shade: the start of
+    /// the gradient, and still dark enough for white text.
+    static let deep = Color(red: 0.16, green: 0.52, blue: 0.92)
     /// The brand blue, for tinted text, icons and outlines. Lighter in dark mode so it stays
     /// readable on black.
     static let accent = Color(UIColor { traits in
         traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.42, green: 0.66, blue: 1, alpha: 1)
-            : UIColor(red: 0.15, green: 0.39, blue: 0.95, alpha: 1)
+            ? UIColor(red: 0.45, green: 0.74, blue: 0.98, alpha: 1)
+            : UIColor(red: 0.09, green: 0.46, blue: 0.86, alpha: 1)
     })
     /// The middle of the gradient. Unlike `accent` it does not change with the colour scheme.
-    static let blue = Color(red: 0.18, green: 0.42, blue: 1)
+    static let blue = Color(red: 0.30, green: 0.64, blue: 0.96)
     /// The lightest brand blue: the end of the gradient.
-    static let sky = Color(red: 0.55, green: 0.8, blue: 1)
+    static let sky = Color(red: 0.50, green: 0.78, blue: 0.98)
 
-    /// Dark to light, top-left to bottom-right. White text is readable over the first two
+    /// Deep to light, top-left to bottom-right. White text is readable over the first two
     /// thirds; keep it away from the light corner.
     static let gradient = LinearGradient(colors: [deep, blue, sky],
                                          startPoint: .topLeading, endPoint: .bottomTrailing)
     /// A shorter run of the same gradient that stays dark enough for white text edge to edge.
-    static let buttonGradient = LinearGradient(colors: [deep, blue, Color(red: 0.3, green: 0.56, blue: 1)],
+    static let buttonGradient = LinearGradient(colors: [deep, Color(red: 0.25, green: 0.6, blue: 0.95)],
                                                startPoint: .leading, endPoint: .trailing)
 
     // MARK: Surfaces

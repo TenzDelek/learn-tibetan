@@ -222,9 +222,22 @@ extension View {
     }
 
     /// A short side-to-side shake, played each time `trigger` changes. Says "no" without a word.
-    func shake<Trigger: Equatable>(trigger: Trigger) -> some View {
-        keyframeAnimator(initialValue: CGFloat.zero, trigger: trigger) { content, x in
-            content.offset(x: x)
+    func shake<Trigger: Equatable & Sendable>(trigger: Trigger) -> some View {
+        modifier(Shake(trigger: trigger))
+    }
+
+    /// A single swell and settle, played each time `trigger` changes.
+    func pulse<Trigger: Equatable & Sendable>(trigger: Trigger, to scale: CGFloat = 1.06) -> some View {
+        modifier(Pulse(trigger: trigger, scale: scale))
+    }
+}
+
+private struct Shake<Trigger: Equatable & Sendable>: ViewModifier {
+    let trigger: Trigger
+
+    func body(content: Content) -> some View {
+        content.keyframeAnimator(initialValue: CGFloat.zero, trigger: trigger) { view, x in
+            view.offset(x: x)
         } keyframes: { _ in
             KeyframeTrack {
                 CubicKeyframe(9, duration: 0.07)
@@ -235,11 +248,15 @@ extension View {
             }
         }
     }
+}
 
-    /// A single swell and settle, played each time `trigger` changes.
-    func pulse<Trigger: Equatable>(trigger: Trigger, to scale: CGFloat = 1.06) -> some View {
-        keyframeAnimator(initialValue: CGFloat(1), trigger: trigger) { content, value in
-            content.scaleEffect(value)
+private struct Pulse<Trigger: Equatable & Sendable>: ViewModifier {
+    let trigger: Trigger
+    let scale: CGFloat
+
+    func body(content: Content) -> some View {
+        content.keyframeAnimator(initialValue: CGFloat(1), trigger: trigger) { view, value in
+            view.scaleEffect(value)
         } keyframes: { _ in
             KeyframeTrack {
                 CubicKeyframe(scale, duration: 0.12)
