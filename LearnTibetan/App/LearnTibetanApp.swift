@@ -52,6 +52,7 @@ enum DebugScreen {
     case breakdown(String)
     case trace(String)
     case authoring
+    case fonts
     case tab(AppTab)
     case onboarding(question: Bool)
     case complete
@@ -67,6 +68,7 @@ enum DebugScreen {
         case "breakdown": return .breakdown(argument)
         case "trace": return .trace(argument)
         case "authoring": return .authoring
+        case "fonts": return .fonts
         case "draw": return .tab(.draw)
         case "about": return .tab(.about)
         case "settings": return .tab(.settings)
@@ -95,6 +97,8 @@ enum DebugScreen {
             if let item = model.course.item(id) { TracingView(item: item, onDone: {}) }
         case .authoring:
             NavigationStack { StrokeAuthoringView() }
+        case .fonts:
+            NavigationStack { TibetanFontView() }
         case .tab(let tab):
             MainTabs(tab: tab)
         case .onboarding(let question):

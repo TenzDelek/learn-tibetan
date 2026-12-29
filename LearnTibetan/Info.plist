@@ -24,7 +24,21 @@
 	<false/>
 	<key>UIAppFonts</key>
 	<array>
-		<string>NotoSerifTibetan.ttf</string>
+		<string>Jomolhari.ttf</string>
+		<string>MonlamUniOuChan2.ttf</string>
+		<string>MonlamTB2022.ttf</string>
+		<string>MonlamUniSansSerif.ttf</string>
+		<string>DDCUchen.ttf</string>
+		<string>TCRCYoutso.ttf</string>
+		<string>QomolangmaUchenSarchen.ttf</string>
+		<string>QomolangmaWoodblock.ttf</string>
+		<string>GangJieUchen.ttf</string>
+		<string>ThonmiUchen.ttf</string>
+		<string>AmdoClassic.ttf</string>
+		<string>TibetanUchen.otf</string>
+		<string>QomolangmaBetsu.ttf</string>
+		<string>QomolangmaDrutsa.ttf</string>
+		<string>QomolangmaTsumachu.ttf</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict/>

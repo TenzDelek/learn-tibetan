@@ -8,6 +8,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.profile) private var profile = ""
     @AppStorage(SettingsKey.showPhonetic) private var showPhonetic = true
     @AppStorage(SettingsKey.showWylie) private var showWylie = false
+    @AppStorage(SettingsKey.tibetanFont) private var typeface = TibetanTypeface.standard
     @AppStorage(SettingsKey.reminderEnabled) private var reminderEnabled = false
     @AppStorage(SettingsKey.reminderMinutes) private var reminderMinutes = 19 * 60
     @State private var reminderDenied = false
@@ -33,6 +34,14 @@ struct SettingsView: View {
                             toggleRow("Show pronunciation", systemImage: "character.bubble.fill", isOn: $showPhonetic)
                             RowDivider()
                             toggleRow("Show Wylie spelling", systemImage: "textformat.abc", isOn: $showWylie)
+                        }
+                    }
+
+                    TitledSection("Appearance") {
+                        RowGroup {
+                            NavigationLink { TibetanFontView() } label: {
+                                linkRow("Tibetan font", systemImage: "textformat", value: typeface.title)
+                            }
                         }
                     }
 
@@ -118,11 +127,12 @@ struct SettingsView: View {
         .frame(minHeight: 52)
     }
 
-    private func linkRow(_ title: String, systemImage: String) -> some View {
+    private func linkRow(_ title: String, systemImage: String, value: String? = nil) -> some View {
         HStack(spacing: 12) {
             RowIcon(systemImage)
             Text(title).foregroundStyle(Color.primary)
             Spacer()
+            if let value { Text(value).foregroundStyle(Color(.secondaryLabel)) }
             Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(.tertiary)
         }
         .frame(minHeight: 52)
