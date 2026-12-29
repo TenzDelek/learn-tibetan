@@ -31,6 +31,7 @@ enum SettingsKey {
     static let profile = "profile"
     static let showPhonetic = "showPhonetic"
     static let showWylie = "showWylie"
+    static let tibetanFont = "tibetanFont"
     static let reminderEnabled = "reminderEnabled"
     static let reminderMinutes = "reminderMinutes"
     static let streak = "streak"

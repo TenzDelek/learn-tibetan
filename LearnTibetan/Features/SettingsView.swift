@@ -8,10 +8,12 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.profile) private var profile = ""
     @AppStorage(SettingsKey.showPhonetic) private var showPhonetic = true
     @AppStorage(SettingsKey.showWylie) private var showWylie = false
+    @AppStorage(SettingsKey.tibetanFont) private var typeface = TibetanTypeface.standard
     @AppStorage(SettingsKey.reminderEnabled) private var reminderEnabled = false
     @AppStorage(SettingsKey.reminderMinutes) private var reminderMinutes = 19 * 60
     @State private var reminderDenied = false
     @State private var confirmReset = false
+    @State private var showProfile = false
 
     private var reminderTime: Binding<Date> {
         Binding {
@@ -36,13 +38,18 @@ struct SettingsView: View {
                         }
                     }
 
-                    TitledSection("About you") {
-                        VStack(spacing: 8) {
-                            ForEach(LearnerProfile.allCases) { option in
-                                ProfileOptionRow(option: option, isSelected: profile == option.rawValue, showsDetail: false) {
-                                    withAnimation(Motion.quick) { profile = option.rawValue }
-                                }
+                    TitledSection("Appearance") {
+                        RowGroup {
+                            NavigationLink { TibetanFontView() } label: {
+                                linkRow("Tibetan font", systemImage: "textformat", value: typeface.title)
                             }
+                        }
+                    }
+
+                    TitledSection("About you") {
+                        RowGroup {
+                            Button { showProfile = true } label: { profileRow }
+                                .accessibilityHint("Opens the choices")
                         }
                     }
 
@@ -83,6 +90,7 @@ struct SettingsView: View {
             .sensoryFeedback(.selection, trigger: profile)
             .onChange(of: reminderEnabled) { _, _ in updateReminder() }
             .onChange(of: reminderMinutes) { _, _ in updateReminder() }
+            .sheet(isPresented: $showProfile) { ProfileTray() }
             .sheet(isPresented: $confirmReset) {
                 Tray {
                     VStack(alignment: .leading, spacing: 18) {
@@ -118,11 +126,28 @@ struct SettingsView: View {
         .frame(minHeight: 52)
     }
 
-    private func linkRow(_ title: String, systemImage: String) -> some View {
+    private func linkRow(_ title: String, systemImage: String, value: String? = nil) -> some View {
         HStack(spacing: 12) {
             RowIcon(systemImage)
-            Text(title).foregroundStyle(Color.primary)
-            Spacer()
+            Text(title).foregroundStyle(Color.primary).fixedSize()
+            Spacer(minLength: 0)
+            // A long value shrinks to stay on the title's line.
+            if let value { Text(value).foregroundStyle(Color(.secondaryLabel)).lineLimit(1).minimumScaleFactor(0.7) }
+            Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(.tertiary)
+        }
+        .frame(minHeight: 52)
+        .contentShape(.rect)
+    }
+
+    /// The learner's answer from first launch. Tapping it opens the choices in a tray.
+    private var profileRow: some View {
+        let chosen = LearnerProfile(rawValue: profile)
+        return HStack(spacing: 12) {
+            Sticker(chosen?.sticker ?? .sprout, size: 32)
+            Text(chosen?.title ?? "Tell us about you")
+                .foregroundStyle(Color.primary)
+                .multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
             Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(.tertiary)
         }
         .frame(minHeight: 52)
@@ -139,6 +164,32 @@ struct SettingsView: View {
             let allowed = await Reminder.enable(minutesAfterMidnight: reminderMinutes)
             reminderDenied = !allowed
             if !allowed { reminderEnabled = false }
+        }
+    }
+}
+
+/// The tray for changing the answer given on first launch. Choosing one closes it.
+struct ProfileTray: View {
+    @AppStorage(SettingsKey.profile) private var profile = ""
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        Tray {
+            VStack(alignment: .leading, spacing: 18) {
+                TrayHeader(title: "About you") { dismiss() }
+                VStack(spacing: 8) {
+                    ForEach(LearnerProfile.allCases) { option in
+                        ProfileOptionRow(option: option, isSelected: profile == option.rawValue) {
+                            withAnimation(Motion.quick) { profile = option.rawValue }
+                            Task {
+                                // Long enough to see the checkmark land before the tray leaves.
+                                try? await Task.sleep(for: .milliseconds(280))
+                                dismiss()
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

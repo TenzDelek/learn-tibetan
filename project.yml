@@ -36,7 +36,21 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UIAppFonts:
-          - NotoSerifTibetan.ttf
+          - Jomolhari.ttf
+          - MonlamUniOuChan2.ttf
+          - MonlamTB2022.ttf
+          - MonlamUniSansSerif.ttf
+          - DDCUchen.ttf
+          - TCRCYoutso.ttf
+          - QomolangmaUchenSarchen.ttf
+          - QomolangmaWoodblock.ttf
+          - GangJieUchen.ttf
+          - ThonmiUchen.ttf
+          - AmdoClassic.ttf
+          - TibetanUchen.otf
+          - QomolangmaBetsu.ttf
+          - QomolangmaDrutsa.ttf
+          - QomolangmaTsumachu.ttf
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false

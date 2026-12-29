@@ -70,7 +70,7 @@ The bundle id in `project.yml` (`app.learntibetan.LearnTibetan`) is a placeholde
 | `LearnTibetan/Features`                  | Screens: onboarding, home, lessons, exercises, breakdown, tracing, settings                                                               |
 | `LearnTibetan/Support`                   | Shared model, audio player, progress storage, Tibetan text view, theme (colours and motion), shared components (buttons, trays, stickers) |
 | `LearnTibetan/Content`                   | Lessons, audio and stroke data, shipped inside the app                                                                                    |
-| `LearnTibetan/Resources/Fonts`           | Noto Serif Tibetan                                                                                                                        |
+| `LearnTibetan/Resources/Fonts`           | The Tibetan fonts the learner can choose between in Settings                                                                              |
 | `LearnTibetan/Resources/Assets.xcassets` | App icon and the sticker illustrations                                                                                                    |
 | `design/stickers`                        | Source for each sticker (a JSON spec and the SVG built from it), and `sync-assets.sh` to copy the SVGs into the asset catalog             |
 | `design/app-icon`                        | The kid drawn for the app icon (a sticker spec and its SVG) and the script that places it on the brand gradient                           |
@@ -148,13 +148,16 @@ Debug builds can open one screen directly, which is handy when working on it. Se
 | `-debugScreen breakdown:བསྒྲུབས`                | The breakdown of a syllable or word                                                                                                    |
 | `-debugScreen trace:ka`                         | Tracing for one item                                                                                                                   |
 | `-debugScreen authoring`                        | The stroke-order drawing screen                                                                                                        |
+| `-debugScreen fonts`                            | The list of Tibetan fonts                                                                                                              |
+| `-debugScreen profile`                          | The "About you" tray from Settings                                                                                                     |
 | `-debugScreen settings`                         | The app opened on a tab other than Home (`draw`, `about` or `settings`)                                                                |
 | `-debugTray streak`                             | Home, with the streak tray open                                                                                                        |
 | `-debugScroll 300`                              | Home, scrolled down by that many points                                                                                                |
 | `-debugDaysAhead 3`                             | Moves the app's clock forward, to see the review queue and streak a few days later                                                     |
+| `-tibetanFont monlam`                           | Sets the Tibetan font, by its case name in `TibetanTypeface` (`jomolhari`, `monlam`, `qomolangmaDrutsa`, …)                            |
 
 ## Credits and licences
 
 - The code is released under the [MIT licence](LICENSE).
-- [Noto Serif Tibetan](https://fonts.google.com/noto/specimen/Noto+Serif+Tibetan) is bundled under the SIL Open Font License 1.1. The licence text is next to the font file.
+- The Tibetan fonts come from [OpenPecha’s open collection of Tibetan fonts](https://openpecha.github.io/tibetan-fonts/). Each font’s own copyright and licence is listed in [LICENSES.txt](LearnTibetan/Resources/Fonts/LICENSES.txt), next to the font files.
 - Review scheduling uses [swift-fsrs](https://github.com/open-spaced-repetition/swift-fsrs) (MIT).

@@ -1,8 +1,30 @@
-Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)
+The Tibetan fonts in this folder were collected from OpenPecha's open collection of
+Tibetan fonts: https://openpecha.github.io/tibetan-fonts/
 
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
+Each font keeps its own copyright, as recorded inside the font file:
+
+Jomolhari.ttf               Jomolhari. Copyright (c) 2006 Christopher J. Fynn.
+                            SIL Open Font License 1.1.
+DDCUchen.ttf                DDC Uchen. Copyright (c) 2010 Dzongkha Development Commission,
+                            with Reserved Font Name DDC Uchen. SIL Open Font License 1.1.
+MonlamUniOuChan2.ttf        Monlam Uni OuChan2. Copyright (c) 2008 Lobsang Monlam.
+MonlamUniSansSerif.ttf      Monlam Uni Sans Serif. Copyright (c) 2008 Lobsang Monlam.
+MonlamTB2022.ttf            Monlam TB2022. Copyright (c) 2014 Lobsang Monlam.
+QomolangmaUchenSarchen.ttf  Qomolangma-Uchen Sarchen, and likewise QomolangmaWoodblock.ttf,
+                            QomolangmaBetsu.ttf, QomolangmaDrutsa.ttf and QomolangmaTsumachu.ttf.
+                            Copyright (c) 2008-2014 China Tibetology Research Center.
+                            Licence: http://www.Tibetology.ac.cn/FontLicense.html
+GangJieUchen.ttf            GangJie-Uchen. Copyright (c) 2013. Made by China Tibetology Research Center.
+                            Licence: http://www.Tibetology.ac.cn/FontLicense.html
+ThonmiUchen.ttf             Thonmi Tradition Uchen (TnonMivi PhyagRgyun-SnyeBris DbuCan).
+                            Copyright (c) 2018 BOLO.
+TCRCYoutso.ttf              TCRC Youtso Unicode. (C) Tibetan Computing Resource Centre, 2000-2003.
+AmdoClassic.ttf             Amdo Classic 1. (c) 2009 Qinghai Nationalities University
+                            Tibetology College.
+TibetanUchen.otf            Tibetan Uchen. Copyright (c) 2021 Tanvi Dev. Placed in open access
+                            in the OpenPecha collection with the designer's authorisation.
+
+The SIL Open Font License, which covers Jomolhari and DDC Uchen, is copied below.
 
 
 -----------------------------------------------------------

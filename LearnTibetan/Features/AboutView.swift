@@ -36,7 +36,7 @@ struct AboutView: View {
                 }
 
                 TitledSection("Credits") {
-                    Text("Noto Serif Tibetan © The Noto Project Authors, used under the SIL Open Font License 1.1. Review scheduling by swift-fsrs (MIT licence).")
+                    Text("Tibetan fonts from OpenPecha’s open collection of Tibetan fonts. Review scheduling by swift-fsrs (MIT licence).")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
