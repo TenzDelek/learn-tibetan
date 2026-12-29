@@ -1,0 +1,52 @@
+name: LearnTibetan
+options:
+  bundleIdPrefix: app.learntibetan
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  xcodeVersion: "26.0"
+packages:
+  TibetanCore:
+    path: Packages/TibetanCore
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  LearnTibetan:
+    type: application
+    platform: iOS
+    sources:
+      - path: LearnTibetan
+        excludes:
+          - Content
+      - path: LearnTibetan/Content
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: TibetanCore
+    info:
+      path: LearnTibetan/Info.plist
+      properties:
+        CFBundleDisplayName: Learn Tibetan
+        UILaunchScreen: {}
+        UIAppFonts:
+          - NotoSerifTibetan.ttf
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.learntibetan.LearnTibetan
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_PREVIEWS: YES
+schemes:
+  LearnTibetan:
+    build:
+      targets:
+        LearnTibetan: all
+    run:
+      config: Debug
