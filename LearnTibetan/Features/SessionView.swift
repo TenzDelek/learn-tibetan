@@ -7,12 +7,14 @@ struct SessionView: View {
     @State var session: SessionModel
     /// Jumps straight to a step; used only to open a particular screen while developing.
     var startAt = 0
+    /// Opens with the "leave?" tray showing; used only while developing.
+    var confirmClose = false
 
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var showIntro = true
-    @State private var confirmClose = false
+    @State private var showLeave = false
     @State private var didFinish = false
 
     private var store: ProgressStore { ProgressStore(context: context, scheduler: model.scheduler) }
@@ -25,53 +27,55 @@ struct SessionView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            Group {
+            ZStack {
                 if let intro, showIntro, session.index == 0 {
                     LessonIntroView(title: session.title, paragraphs: intro) {
-                        withAnimation(.snappy(duration: 0.25)) { showIntro = false }
+                        withAnimation(Motion.step) { showIntro = false }
                     }
+                    .transition(.stepForward)
                 } else if let step = session.current {
                     stepView(step)
                         .id(step.id)
-                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                                removal: .opacity))
+                        .transition(.stepForward)
                 } else {
                     SessionCompleteView(session: session) { dismiss() }
+                        .transition(.opacity)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.background)
         .onChange(of: session.isFinished, initial: true) { _, finished in
             if finished { finish() }
         }
         .onAppear {
             for _ in 0..<min(startAt, session.steps.count) { session.advance() }
             if startAt > 0 { showIntro = false }
+            if confirmClose { showLeave = true }
         }
-        .confirmationDialog("Leave this session?", isPresented: $confirmClose, titleVisibility: .visible) {
-            Button("Leave", role: .destructive) { dismiss() }
-            Button("Keep going", role: .cancel) {}
-        } message: {
-            Text("Answers you have given so far are saved.")
+        .sheet(isPresented: $showLeave) {
+            LeaveTray(keepGoing: { showLeave = false }, leave: leave)
         }
     }
 
+    private func leave() {
+        showLeave = false
+        dismiss()
+    }
+
     private var header: some View {
-        HStack(spacing: 14) {
-            Button {
-                if session.isFinished || session.index == 0 { dismiss() } else { confirmClose = true }
-            } label: {
-                Image(systemName: "xmark").font(.body.weight(.semibold)).foregroundStyle(.secondary)
-                    .frame(width: 44, height: 44)
+        HStack(spacing: 10) {
+            CircleIconButton(systemImage: "xmark", label: "Close") {
+                if session.isFinished || session.index == 0 { dismiss() } else { showLeave = true }
             }
-            .accessibilityLabel("Close")
-            ProgressView(value: session.progress)
-                .tint(Theme.accent)
-                .animation(.snappy(duration: 0.3), value: session.progress)
+            ProgressTrack(value: session.progress)
+                // The bar has done its job once the last screen is showing.
+                .opacity(session.isFinished ? 0 : 1)
+                .animation(Motion.quick, value: session.isFinished)
         }
-        .padding(.leading, 6)
+        .padding(.leading, 12)
         .padding(.trailing, 20)
+        .padding(.top, 4)
     }
 
     @ViewBuilder
@@ -95,7 +99,7 @@ struct SessionView: View {
 
     private func next() {
         model.audio.stop()
-        withAnimation(.snappy(duration: 0.28)) { session.advance() }
+        withAnimation(Motion.step) { session.advance() }
     }
 
     private func answer(_ exercise: Exercise, _ correct: Bool) {
@@ -111,18 +115,55 @@ struct SessionView: View {
     }
 }
 
+/// Asks before a half-finished session is closed.
+private struct LeaveTray: View {
+    let keepGoing: () -> Void
+    let leave: () -> Void
+
+    var body: some View {
+        Tray {
+            VStack(spacing: 18) {
+                TrayHeader(title: "Leave this session?", action: keepGoing)
+                HStack(alignment: .center, spacing: 14) {
+                    Sticker(.yak, size: 84)
+                    Text("Your answers so far are saved. The questions you have not reached will be here next time.")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(spacing: 10) {
+                    Button("Keep going", action: keepGoing).buttonStyle(.primary)
+                    Button("Leave", action: leave).buttonStyle(.soft(tint: .red))
+                }
+            }
+        }
+    }
+}
+
 /// The short explanation shown before a lesson's first step.
 struct LessonIntroView: View {
     let title: String
     let paragraphs: [String]
     let onStart: () -> Void
+    @State private var appeared = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                MixedText(title).font(.largeTitle.bold())
-                ForEach(paragraphs, id: \.self) { paragraph in
+                Text("LESSON")
+                    .font(.caption.weight(.bold))
+                    .kerning(1)
+                    .foregroundStyle(Theme.accent)
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(Theme.softAccent, in: .capsule)
+                    .entrance(0, shown: appeared)
+                LessonTitle(title: title, tibetanSize: 44).font(.largeTitle.bold())
+                    .entrance(1, shown: appeared)
+                ForEach(Array(paragraphs.enumerated()), id: \.offset) { index, paragraph in
                     MixedText(paragraph).font(.title3).lineSpacing(4)
+                        .foregroundStyle(index == 0 ? .primary : .secondary)
+                        .entrance(index + 2, shown: appeared)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -134,6 +175,7 @@ struct LessonIntroView: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 12)
         }
+        .onAppear { appeared = true }
     }
 }
 
@@ -143,9 +185,11 @@ struct LearnCardView: View {
     let onContinue: () -> Void
 
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(SettingsKey.showPhonetic) private var showPhonetic = true
     @AppStorage(SettingsKey.showWylie) private var showWylie = false
     @State private var showBreakdown = false
+    @State private var appeared = false
 
     private var hasAudio: Bool { model.audio.hasAudio(for: item.id) }
 
@@ -171,25 +215,40 @@ struct LearnCardView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                Text(heading.uppercased())
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .kerning(0.8)
+                VStack(spacing: 14) {
+                    Text(heading.uppercased())
+                        .font(.caption.weight(.bold))
+                        .kerning(1)
+                        .foregroundStyle(Theme.accent)
+                        .padding(.horizontal, 10).padding(.vertical, 5)
+                        .background(Theme.softAccent, in: .capsule)
 
-                TibetanText(item.tibetan, size: size)
-                    .multilineTextAlignment(.center)
+                    TibetanText(item.tibetan, size: size)
+                        .multilineTextAlignment(.center)
+                        // The new thing arrives with a little weight: this is the moment of the lesson.
+                        .scaleEffect(appeared || reduceMotion ? 1 : 0.8)
+                        .blur(radius: appeared || reduceMotion ? 0 : 8)
+                        .opacity(appeared ? 1 : 0)
+                        .animation(Motion.pop, value: appeared)
 
-                if hasAudio {
-                    HStack(spacing: 20) {
-                        SpeakerButton(itemID: item.id, size: 64)
-                        SpeakerButton(itemID: item.id, size: 48, speed: .slow)
+                    if hasAudio {
+                        HStack(spacing: 16) {
+                            SpeakerButton(itemID: item.id, size: 60)
+                            SpeakerButton(itemID: item.id, size: 48, speed: .slow)
+                        }
                     }
                 }
+                .padding(.horizontal, 16)
+                .padding(.top, 18)
+                // Tibetan lines carry their own room underneath, enough when nothing follows.
+                .padding(.bottom, hasAudio ? 24 : 4)
+                .frame(maxWidth: .infinity)
+                .background(Theme.card, in: .rect(cornerRadius: 36))
 
                 VStack(spacing: 6) {
                     // Without a recording the phonetic spelling is the only guide to the sound.
                     if showPhonetic || !hasAudio {
-                        Text(item.phonetic).font(.system(.title, design: .rounded, weight: .semibold))
+                        Text(item.phonetic).font(.system(size: 34, weight: .bold, design: .rounded))
                     }
                     if showWylie, let wylie = item.wylie {
                         Text(wylie).font(.callout.monospaced()).foregroundStyle(.secondary)
@@ -198,6 +257,7 @@ struct LearnCardView: View {
                         Text(meaning).font(.title3).multilineTextAlignment(.center)
                     }
                 }
+                .entrance(2, shown: appeared)
 
                 if let note = item.note {
                     MixedText(note)
@@ -205,26 +265,33 @@ struct LearnCardView: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 8)
+                        .entrance(3, shown: appeared)
                 }
 
-                if let syllable = item.syllable, syllable.parts.count >= 2, item.kind != .vowel {
-                    Button { showBreakdown = true } label: {
-                        VStack(spacing: 10) {
-                            SyllableDiagram(syllable: syllable, letterSize: 24)
-                            Label("How it is built", systemImage: "square.stack.3d.up").font(.subheadline)
+                Group {
+                    if let syllable = item.syllable, syllable.parts.count >= 2, item.kind != .vowel {
+                        Button { showBreakdown = true } label: {
+                            VStack(spacing: 12) {
+                                SyllableDiagram(syllable: syllable, letterSize: 24)
+                                HStack(spacing: 6) {
+                                    Text("How it is built")
+                                    Image(systemName: "chevron.right").font(.caption.weight(.bold))
+                                }
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.accent)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .card()
                         }
-                        .padding(16)
-                        .frame(maxWidth: .infinity)
-                        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: Theme.cornerRadius))
+                        .buttonStyle(.pressable)
+                    } else if item.kind == .word || item.kind == .phrase {
+                        Button("See how it is built", systemImage: "square.stack.3d.up.fill") { showBreakdown = true }
+                            .buttonStyle(.pill)
                     }
-                    .buttonStyle(.plain)
-                } else if item.kind == .word || item.kind == .phrase {
-                    Button("See how it is built", systemImage: "square.stack.3d.up") { showBreakdown = true }
-                        .buttonStyle(.bordered)
-                        .tint(Theme.accent)
                 }
+                .entrance(4, shown: appeared)
             }
-            .padding(.horizontal, 24)
+            .padding(.horizontal, 20)
             .padding(.vertical, 16)
             .frame(maxWidth: .infinity)
         }
@@ -235,42 +302,102 @@ struct LearnCardView: View {
                 .padding(.vertical, 12)
         }
         .sheet(isPresented: $showBreakdown) { BreakdownView(item: item, text: item.tibetan) }
+        .onAppear { appeared = true }
         .task { if hasAudio { model.audio.play(item.id) } }
     }
 }
 
+/// The last screen of a session. A finished lesson is celebrated; a review, which happens
+/// every day, gets the same summary without the confetti.
 struct SessionCompleteView: View {
     let session: SessionModel
     let onDone: () -> Void
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var appeared = false
+
+    private var isLesson: Bool { session.kind != .review }
 
     var body: some View {
-        VStack(spacing: 18) {
-            Spacer()
-            Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 72))
-                .foregroundStyle(Theme.accent)
-                .symbolEffect(.bounce, value: session.isFinished)
-            Text(session.kind == .review ? "Review done" : "Lesson complete")
-                .font(.largeTitle.bold())
-            if session.answered > 0 {
-                Text("\(session.answered - session.mistakes) of \(session.answered) right first time")
+        let streak = model.streak.current(today: model.today)
+        VStack(spacing: 0) {
+            // The flags fill only a band across the middle of their square canvas, so the image
+            // is drawn at full width and cropped to that band.
+            Image("sticker-prayer-flags")
+                .resizable()
+                .scaledToFill()
+                .frame(width: 330, height: 128)
+                .clipped()
+                .offset(y: appeared || reduceMotion ? 0 : -60)
+                .opacity(appeared ? 1 : 0)
+                .animation(Motion.step, value: appeared)
+                .accessibilityHidden(true)
+            Spacer(minLength: 12)
+            Sticker(.star, size: 150)
+                .scaleEffect(appeared || reduceMotion ? 1 : 0.5)
+                .rotationEffect(.degrees(appeared || reduceMotion ? 0 : -25))
+                .opacity(appeared ? 1 : 0)
+                .animation(Motion.pop.delay(0.1), value: appeared)
+            VStack(spacing: 6) {
+                Text(isLesson ? "Lesson complete" : "Review done")
+                    .font(.largeTitle.bold())
+                Text(praise)
                     .font(.title3)
                     .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
-            let streak = model.streak.current(today: model.today)
-            if streak > 0 {
-                Label("\(streak)-day streak", systemImage: "flame.fill")
-                    .font(.headline)
-                    .foregroundStyle(.orange)
-                    .padding(.top, 4)
+            .padding(.top, 8)
+            .entrance(3, shown: appeared)
+
+            HStack(spacing: 10) {
+                if session.answered > 0 {
+                    tile(value: "\(appeared ? session.answered - session.mistakes : 0)/\(session.answered)",
+                         label: "Right first time") {
+                        Image(systemName: "checkmark.circle.fill").font(.title2).foregroundStyle(Theme.correct)
+                    }
+                }
+                if streak > 0 {
+                    tile(value: "\(appeared ? streak : 0)", label: streak == 1 ? "Day streak" : "Days streak") {
+                        Sticker(.flame, size: 30)
+                    }
+                }
             }
-            Spacer()
+            .padding(.top, 24)
+            .entrance(5, shown: appeared)
+
+            Spacer(minLength: 12)
             Button("Done", action: onDone)
                 .buttonStyle(.primary)
-                .padding(.horizontal, 20)
                 .padding(.bottom, 12)
+                .entrance(7, shown: appeared)
+        }
+        .padding(.horizontal, 20)
+        .frame(maxWidth: .infinity)
+        .overlay { if isLesson { ConfettiView() } }
+        .sensoryFeedback(.success, trigger: appeared)
+        .onAppear { appeared = true }
+    }
+
+    private var praise: String {
+        guard session.answered > 0 else { return "Nicely done." }
+        if session.mistakes == 0 { return "Not a single slip." }
+        if session.accuracy >= 0.8 { return "Strong work. The ones you missed will come back in review." }
+        return "The ones you missed will come back in review."
+    }
+
+    private func tile(value: String, label: String, @ViewBuilder icon: () -> some View) -> some View {
+        VStack(spacing: 6) {
+            icon().frame(height: 30)
+            Text(value)
+                .font(.title2.bold())
+                .monospacedDigit()
+                .contentTransition(.numericText())
+                .animation(Motion.move.delay(0.45), value: value)
+            Text(label).font(.footnote).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
+        .padding(.vertical, 16)
+        .background(Theme.card, in: .rect(cornerRadius: Theme.cornerRadius))
+        .accessibilityElement(children: .combine)
     }
 }

@@ -14,8 +14,8 @@ struct GlyphCanvas<Overlay: View>: View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
             ZStack {
-                RoundedRectangle(cornerRadius: 24)
-                    .fill(Color(.secondarySystemGroupedBackground))
+                RoundedRectangle(cornerRadius: 36)
+                    .fill(Theme.card)
                 Path { path in
                     path.move(to: CGPoint(x: side / 2, y: 12))
                     path.addLine(to: CGPoint(x: side / 2, y: side - 12))
@@ -28,7 +28,7 @@ struct GlyphCanvas<Overlay: View>: View {
                 // little to sit the letter in the middle. Stroke data is drawn against this
                 // position: changing it means redrawing the strokes.
                 TibetanText(tibetan, size: side * 0.5, fixed: true)
-                    .foregroundStyle(Color(.systemGray4))
+                    .foregroundStyle(Color(.systemGray3))
                     .frame(width: side, height: side)
                     .offset(y: side * 0.07)
 
@@ -110,14 +110,18 @@ struct TracingView: View {
     var body: some View {
         VStack(spacing: 16) {
             VStack(spacing: 6) {
-                Text("Trace the letter").font(.title3.weight(.semibold))
+                Text("Trace the letter").font(.title2.bold())
                 Text(instruction)
-                    .font(.subheadline)
-                    .foregroundStyle(hint == nil ? .secondary : Theme.wrong)
+                    .font(.subheadline.weight(hint == nil ? .regular : .semibold))
+                    .foregroundStyle(hint == nil ? Color.secondary : Theme.wrong)
                     .multilineTextAlignment(.center)
                     .frame(minHeight: 40)
+                    .contentTransition(.opacity)
+                    .animation(Motion.quick, value: instruction)
+                    .shake(trigger: misses)
             }
             .padding(.horizontal, 20)
+            .padding(.top, 8)
 
             if let glyph {
                 GlyphCanvas(tibetan: item.tibetan, onStroke: isComplete(glyph) ? nil : { check($0, against: glyph) }) { side in
@@ -134,7 +138,7 @@ struct TracingView: View {
                 .padding(.horizontal, 24)
             }
 
-            HStack(spacing: 12) {
+            HStack(spacing: 8) {
                 if let glyph {
                     Button("Show me", systemImage: "play.fill") { playDemo(glyph) }
                     Button("Start again", systemImage: "arrow.counterclockwise") {
@@ -150,19 +154,19 @@ struct TracingView: View {
                     Button("Listen", systemImage: "speaker.wave.2.fill") { model.audio.play(item.id) }
                 }
             }
-            .buttonStyle(.bordered)
-            .tint(Theme.accent)
+            .buttonStyle(.pill)
 
             Spacer(minLength: 0)
         }
         .padding(.top, 8)
         .safeAreaInset(edge: .bottom) {
-            Button(canContinue ? "Continue" : "Skip", action: onDone)
+            Button(action: onDone) { MorphingLabel(canContinue ? "Continue" : "Skip") }
                 .buttonStyle(.primary)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 12)
         }
         .sensoryFeedback(.impact(weight: .light), trigger: completed)
+        .sensoryFeedback(.success, trigger: canContinue) { _, new in new }
         .sensoryFeedback(.error, trigger: misses)
         .task {
             if let glyph { playDemo(glyph) }
@@ -196,9 +200,7 @@ struct TracingView: View {
         if demoStroke == nil, completed < glyph.strokes.count, let start = glyph.strokes[completed].first {
             StrokeShape(stroke: glyph.strokes[completed], side: side)
                 .stroke(Theme.accent.opacity(0.45), style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [2, 9]))
-            Circle()
-                .fill(Theme.accent)
-                .frame(width: side * 0.05, height: side * 0.05)
+            StartDot(diameter: side * 0.05)
                 .position(x: start.x * side, y: start.y * side)
         }
         // The demonstration, drawn on top.
@@ -219,7 +221,7 @@ struct TracingView: View {
         switch StrokeMatcher.compare(drawn: drawn, reference: glyph.strokes[completed]) {
         case .match:
             hint = nil
-            withAnimation(.snappy(duration: 0.2)) { completed += 1 }
+            withAnimation(Motion.quick) { completed += 1 }
         case .wrongDirection:
             hint = "Right shape — start from the other end."
             misses += 1
@@ -242,6 +244,29 @@ struct TracingView: View {
             }
             try? await Task.sleep(for: .seconds(0.5))
             if !Task.isCancelled { demoStroke = nil }
+        }
+    }
+}
+
+/// Where the next stroke begins: a dot with a ring that keeps rippling out of it, so the eye
+/// finds the starting point without reading the instruction.
+private struct StartDot: View {
+    let diameter: CGFloat
+    @State private var rippling = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .stroke(Theme.accent, lineWidth: 2)
+                .scaleEffect(rippling ? 2.6 : 1)
+                .opacity(rippling ? 0 : 0.7)
+            Circle().fill(Theme.accent)
+        }
+        .frame(width: diameter, height: diameter)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeOut(duration: 1.3).repeatForever(autoreverses: false)) { rippling = true }
         }
     }
 }

@@ -18,7 +18,6 @@ Early development. The app builds and runs in the simulator, but it is not ready
 - The lessons are a **draft** and still need checking by a native speaker.
 - There are **no audio recordings** yet. Until they are added, the app shows a written pronunciation for every item and leaves out listening questions.
 - There is **no stroke-order data** yet. Until it is added, tracing is free-hand over a grey letter.
-- There is no app icon.
 
 ## What it does
 
@@ -74,9 +73,12 @@ The bundle id in `project.yml` (`app.learntibetan.LearnTibetan`) is a placeholde
 | `project.yml` | The XcodeGen description of the app target |
 | `LearnTibetan/App` | App entry point |
 | `LearnTibetan/Features` | Screens: onboarding, home, lessons, exercises, breakdown, tracing, settings |
-| `LearnTibetan/Support` | Shared model, audio player, progress storage, Tibetan text view, theme |
+| `LearnTibetan/Support` | Shared model, audio player, progress storage, Tibetan text view, theme (colours and motion), shared components (buttons, trays, stickers) |
 | `LearnTibetan/Content` | Lessons, audio and stroke data, shipped inside the app |
 | `LearnTibetan/Resources/Fonts` | Noto Serif Tibetan |
+| `LearnTibetan/Resources/Assets.xcassets` | App icon and the sticker illustrations |
+| `design/stickers` | Source for each sticker (a JSON spec and the SVG built from it), and `sync-assets.sh` to copy the SVGs into the asset catalog |
+| `design/app-icon` | The kid drawn for the app icon (a sticker spec and its SVG) and the script that places it on the brand gradient |
 | `Packages/TibetanCore` | The logic with no user interface: syllable parser, course loading, exercise generation, review scheduling, streak rules, stroke matching |
 | `docs/research` | Research behind the feature choices, with sources |
 
@@ -134,10 +136,16 @@ Debug builds can open one screen directly, which is handy when working on it. Se
 |---|---|
 | `-profile beginner` | Skips the first-launch question (`heritage`, `beginner` or `reader`) |
 | `-debugScreen lesson:consonants-1 -debugStep 3` | A lesson, at a given step |
+| `-debugAnswer right` | With a lesson step: answers the exercise on arrival (`right` or `wrong`; `pick` places two tiles in a build exercise without checking) |
+| `-debugScreen complete` | The end-of-session screen |
+| `-debugScreen leave:consonants-1` | A lesson with the "leave this session?" tray open |
+| `-debugScreen onboarding` | The welcome screen (`onboarding:question` for the first-launch question) |
 | `-debugScreen breakdown:བསྒྲུབས` | The breakdown of a syllable or word |
 | `-debugScreen trace:ka` | Tracing for one item |
 | `-debugScreen authoring` | The stroke-order drawing screen |
 | `-debugScreen settings` | Settings |
+| `-debugTray streak` | Home, with the streak tray open |
+| `-debugScroll 300` | Home, scrolled down by that many points |
 | `-debugDaysAhead 3` | Moves the app's clock forward, to see the review queue and streak a few days later |
 
 ## Credits and licences
