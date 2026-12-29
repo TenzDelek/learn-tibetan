@@ -7,10 +7,10 @@ struct TibetanFontView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                TitledSection("Printed") { rows(TibetanTypeface.printed) }
                 TitledSection("Handwritten", footer: "The lessons teach the printed letters. Handwriting is easier to read once you know them.") {
                     rows(TibetanTypeface.handwritten)
                 }
+                TitledSection("Printed") { rows(TibetanTypeface.printed) }
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)

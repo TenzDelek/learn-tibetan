@@ -53,6 +53,7 @@ enum DebugScreen {
     case trace(String)
     case authoring
     case fonts
+    case profile
     case tab(AppTab)
     case onboarding(question: Bool)
     case complete
@@ -69,6 +70,7 @@ enum DebugScreen {
         case "trace": return .trace(argument)
         case "authoring": return .authoring
         case "fonts": return .fonts
+        case "profile": return .profile
         case "draw": return .tab(.draw)
         case "about": return .tab(.about)
         case "settings": return .tab(.settings)
@@ -99,6 +101,8 @@ enum DebugScreen {
             NavigationStack { StrokeAuthoringView() }
         case .fonts:
             NavigationStack { TibetanFontView() }
+        case .profile:
+            Color.clear.sheet(isPresented: .constant(true)) { ProfileTray() }
         case .tab(let tab):
             MainTabs(tab: tab)
         case .onboarding(let question):
