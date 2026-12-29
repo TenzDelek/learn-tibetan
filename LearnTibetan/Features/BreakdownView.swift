@@ -30,10 +30,10 @@ struct SyllableDiagram: View {
         TibetanText(letter, size: letterSize)
             .foregroundStyle(role.color)
             .frame(minWidth: letterSize * 1.5, minHeight: letterSize * 1.5)
-            .background(role.color.opacity(0.12), in: .rect(cornerRadius: 10))
+            .background(role.color.opacity(0.13), in: .rect(cornerRadius: 14))
             .overlay {
                 if role == .root {
-                    RoundedRectangle(cornerRadius: 10).strokeBorder(role.color, lineWidth: 2)
+                    RoundedRectangle(cornerRadius: 14).strokeBorder(role.color, lineWidth: 2)
                 }
             }
     }
@@ -63,7 +63,8 @@ struct SyllablePartsList: View {
     }
 }
 
-/// Sheet that takes a word apart, one syllable at a time.
+/// A tray that takes a word apart, one syllable at a time. Choosing another syllable changes
+/// what is listed, and the tray changes height to fit.
 struct BreakdownView: View {
     /// The item being looked at, when the text is a whole item (gives sound and meaning).
     let item: Item?
@@ -73,43 +74,40 @@ struct BreakdownView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage(SettingsKey.showPhonetic) private var showPhonetic = true
     @State private var selected = 0
+    @Namespace private var picker
 
     private var syllables: [String] { TibetanScript.syllables(in: text) }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 24) {
-                    header
-                    if syllables.count > 1 { syllablePicker }
-                    if syllables.indices.contains(selected) {
-                        if let syllable = SyllableParser.parse(syllables[selected]) {
+        Tray {
+            VStack(spacing: 20) {
+                TrayHeader(title: "How it is built") { dismiss() }
+                header
+                if syllables.count > 1 { syllablePicker }
+                if syllables.indices.contains(selected) {
+                    if let syllable = SyllableParser.parse(syllables[selected]) {
+                        VStack(spacing: 20) {
                             SyllableDiagram(syllable: syllable)
-                                .padding(.vertical, 4)
                             SyllablePartsList(syllable: syllable)
                                 .padding(.horizontal, 16)
                                 .padding(.vertical, 8)
-                                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: Theme.cornerRadius))
-                        } else {
-                            Text("This syllable does not follow the usual spelling pattern, so it has no breakdown.")
-                                .font(.callout)
-                                .foregroundStyle(.secondary)
-                                .multilineTextAlignment(.center)
+                                .background(Theme.card, in: .rect(cornerRadius: Theme.cornerRadius))
                         }
+                        .id(selected)
+                        .transition(.bloom)
+                    } else {
+                        Text("This syllable does not follow the usual spelling pattern, so it has no breakdown.")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.vertical, 12)
+                            .id(selected)
+                            .transition(.opacity)
                     }
                 }
-                .padding(20)
             }
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle("Breakdown")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                }
-            }
+            .padding(.bottom, 8)
         }
-        .presentationDetents([.large])
     }
 
     private var header: some View {
@@ -117,9 +115,9 @@ struct BreakdownView: View {
             TibetanText(text, size: 44)
                 .multilineTextAlignment(.center)
             if let item {
-                if showPhonetic { Text(item.phonetic).font(.title3).foregroundStyle(.secondary) }
+                if showPhonetic { Text(item.phonetic).font(.title3.weight(.semibold)).foregroundStyle(.secondary) }
                 if let meaning = item.meaning { Text(meaning).font(.body) }
-                HStack(spacing: 12) {
+                HStack(spacing: 8) {
                     if model.audio.hasAudio(for: item.id) {
                         Button("Listen", systemImage: "speaker.wave.2.fill") { model.audio.play(item.id) }
                         Button("Slowly", systemImage: "tortoise.fill") { model.audio.play(item.id, speed: .slow) }
@@ -128,8 +126,7 @@ struct BreakdownView: View {
                         Button("Spell aloud", systemImage: "text.word.spacing") { model.audio.playSpelling(item.id) }
                     }
                 }
-                .buttonStyle(.bordered)
-                .tint(Theme.accent)
+                .buttonStyle(.pill)
             }
         }
     }
@@ -139,16 +136,23 @@ struct BreakdownView: View {
             HStack(spacing: 8) {
                 ForEach(Array(syllables.enumerated()), id: \.offset) { index, syllable in
                     Button {
-                        selected = index
+                        withAnimation(Motion.move) { selected = index }
                     } label: {
                         TibetanText(syllable, size: 24)
-                            .padding(.horizontal, 14)
+                            .padding(.horizontal, 16)
                             .padding(.vertical, 2)
                             .foregroundStyle(index == selected ? .white : .primary)
-                            .background(index == selected ? Theme.accent : Color(.secondarySystemGroupedBackground),
-                                        in: .capsule)
+                            .background {
+                                Capsule().fill(Theme.card)
+                                // One highlight that slides to whichever syllable is chosen.
+                                if index == selected {
+                                    Capsule().fill(Theme.buttonGradient)
+                                        .matchedGeometryEffect(id: "selection", in: picker)
+                                }
+                            }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.pressable)
+                    .accessibilityAddTraits(index == selected ? .isSelected : [])
                 }
             }
         }

@@ -10,7 +10,7 @@ struct LearnTibetanApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
-                .tint(Theme.accent)
+                .brandStyle()
         }
         .modelContainer(for: [ItemProgress.self, LessonRecord.self])
     }
@@ -30,10 +30,14 @@ struct RootView: View {
                 screen.view(model: model)
             } else if profile.isEmpty {
                 OnboardingView()
+                    .transition(.opacity.combined(with: .scale(scale: 1.04)))
             } else {
-                NavigationStack { HomeView() }
+                HomeView()
+                    .transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
         }
+        // Answering the first-launch question lands on the course map without a hard cut.
+        .animation(Motion.step, value: profile.isEmpty)
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active { model.appBecameActive() }
         }
@@ -49,6 +53,9 @@ enum DebugScreen {
     case trace(String)
     case authoring
     case settings
+    case onboarding(question: Bool)
+    case complete
+    case leave(String)
 
     static var requested: DebugScreen? {
         #if DEBUG
@@ -61,6 +68,9 @@ enum DebugScreen {
         case "trace": return .trace(argument)
         case "authoring": return .authoring
         case "settings": return .settings
+        case "onboarding": return .onboarding(question: argument == "question")
+        case "complete": return .complete
+        case "leave": return .leave(argument)
         default: return nil
         }
         #else
@@ -84,7 +94,15 @@ enum DebugScreen {
         case .authoring:
             NavigationStack { StrokeAuthoringView() }
         case .settings:
-            SettingsView()
+            Color.clear.sheet(isPresented: .constant(true)) { SettingsView() }
+        case .onboarding(let question):
+            OnboardingView(startAtQuestion: question)
+        case .complete:
+            SessionCompleteView(session: .finishedSample(course: model.course), onDone: {})
+        case .leave(let id):
+            if let lesson = model.course.allLessons.first(where: { $0.id == id }) {
+                DebugLesson(lesson: lesson, step: 2, confirmClose: true)
+            }
         }
         #else
         EmptyView()
@@ -96,6 +114,7 @@ enum DebugScreen {
 private struct DebugLesson: View {
     let lesson: Lesson
     let step: Int
+    var confirmClose = false
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -103,7 +122,25 @@ private struct DebugLesson: View {
         var generator = model.makeGenerator()
         var rng = SeededGenerator(seed: 7)
         let steps = generator.lessonSession(for: lesson, using: &rng)
-        return SessionView(session: SessionModel(kind: .lesson(lesson), steps: steps), startAt: step)
+        return SessionView(session: SessionModel(kind: .lesson(lesson), steps: steps), startAt: step,
+                           confirmClose: confirmClose)
+    }
+}
+
+private extension SessionModel {
+    /// A finished session with a couple of answers in it, for looking at the last screen.
+    static func finishedSample(course: Course) -> SessionModel {
+        let items = Array(course.allItems.prefix(5))
+        let exercises = items.enumerated().map { Exercise(id: $0.offset, kind: .readPick, item: $0.element,
+                                                         options: items, syllable: nil, tiles: []) }
+        let session = SessionModel(kind: .review, steps: exercises.map(SessionStep.exercise))
+        for (index, exercise) in exercises.enumerated() {
+            session.record(exercise, correct: index != 1)
+            session.advance()
+        }
+        // One miss comes back at the end; step past it as well.
+        while !session.isFinished { session.advance() }
+        return session
     }
 }
 

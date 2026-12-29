@@ -40,3 +40,23 @@ struct MixedText: View {
         Text(text).typesettingLanguage(.init(languageCode: .tibetan))
     }
 }
+
+/// A lesson's title. Titles written wholly in Tibetan, such as a row of letters, are set in the
+/// lesson typeface; titles with English in them use the system font.
+struct LessonTitle: View {
+    let title: String
+    /// The Tibetan font size at the default text size setting.
+    var tibetanSize: CGFloat = 22
+
+    private var isAllTibetan: Bool {
+        title.unicodeScalars.allSatisfy { (0x0F00...0x0FFF).contains($0.value) || $0.properties.isWhitespace }
+    }
+
+    var body: some View {
+        if isAllTibetan {
+            TibetanText(title, size: tibetanSize)
+        } else {
+            MixedText(title)
+        }
+    }
+}
