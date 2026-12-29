@@ -54,11 +54,13 @@ struct SessionView: View {
             if confirmClose { showLeave = true }
         }
         .sheet(isPresented: $showLeave) {
-            LeaveTray(keepGoing: { showLeave = false }) {
-                showLeave = false
-                dismiss()
-            }
+            LeaveTray(keepGoing: { showLeave = false }, leave: leave)
         }
+    }
+
+    private func leave() {
+        showLeave = false
+        dismiss()
     }
 
     private var header: some View {

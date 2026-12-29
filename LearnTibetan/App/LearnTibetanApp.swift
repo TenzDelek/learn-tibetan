@@ -116,14 +116,19 @@ private struct DebugLesson: View {
     let step: Int
     var confirmClose = false
     @Environment(AppModel.self) private var model
+    @State private var isOpen = true
 
     var body: some View {
-        // A fixed seed keeps the same questions on every launch, so screens can be compared.
-        var generator = model.makeGenerator()
-        var rng = SeededGenerator(seed: 7)
-        let steps = generator.lessonSession(for: lesson, using: &rng)
-        return SessionView(session: SessionModel(kind: .lesson(lesson), steps: steps), startAt: step,
-                           confirmClose: confirmClose)
+        // The lesson sits over the course map, as it does in the app, so leaving or
+        // finishing it has somewhere to go back to.
+        HomeView().fullScreenCover(isPresented: $isOpen) {
+            // A fixed seed keeps the same questions on every launch, so screens can be compared.
+            var generator = model.makeGenerator()
+            var rng = SeededGenerator(seed: 7)
+            let steps = generator.lessonSession(for: lesson, using: &rng)
+            SessionView(session: SessionModel(kind: .lesson(lesson), steps: steps), startAt: step,
+                        confirmClose: confirmClose)
+        }
     }
 }
 
