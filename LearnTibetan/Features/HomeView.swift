@@ -12,7 +12,6 @@ struct HomeView: View {
     @Query private var itemProgress: [ItemProgress]
     @AppStorage(SettingsKey.profile) private var profile = ""
     @State private var session: SessionModel?
-    @State private var showSettings = false
     @State private var showStreak = false
     /// Units whose lessons are showing. The unit the learner is working through starts open.
     @State private var expanded: Set<String> = []
@@ -52,17 +51,7 @@ struct HomeView: View {
         .scrollPosition($debugScroll)
         #endif
         .background(Theme.background)
-        // There is no navigation bar, so this keeps scrolled cards from running under the clock.
-        .overlay(alignment: .top) {
-            LinearGradient(
-                stops: [.init(color: Theme.background, location: 0.85), .init(color: Theme.background.opacity(0), location: 1)],
-                startPoint: .top, endPoint: .bottom
-            )
-            .ignoresSafeArea(edges: .top)
-            .frame(height: 8)
-            .allowsHitTesting(false)
-        }
-        .sheet(isPresented: $showSettings) { SettingsView() }
+        .statusBarFade()
         .sheet(isPresented: $showStreak) { StreakTray() }
         .fullScreenCover(item: $session) { SessionView(session: $0) }
         .onAppear {
@@ -96,7 +85,6 @@ struct HomeView: View {
                     .accessibilityLabel("Tashi delek")
                 Spacer()
                 streakPill
-                CircleIconButton(systemImage: "gearshape.fill", label: "Settings") { showSettings = true }
             }
             Text("Learn Tibetan").font(.largeTitle.bold())
         }

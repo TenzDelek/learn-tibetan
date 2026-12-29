@@ -32,7 +32,7 @@ struct RootView: View {
                 OnboardingView()
                     .transition(.opacity.combined(with: .scale(scale: 1.04)))
             } else {
-                HomeView()
+                MainTabs()
                     .transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
         }
@@ -52,7 +52,7 @@ enum DebugScreen {
     case breakdown(String)
     case trace(String)
     case authoring
-    case settings
+    case tab(AppTab)
     case onboarding(question: Bool)
     case complete
     case leave(String)
@@ -67,7 +67,9 @@ enum DebugScreen {
         case "breakdown": return .breakdown(argument)
         case "trace": return .trace(argument)
         case "authoring": return .authoring
-        case "settings": return .settings
+        case "draw": return .tab(.draw)
+        case "about": return .tab(.about)
+        case "settings": return .tab(.settings)
         case "onboarding": return .onboarding(question: argument == "question")
         case "complete": return .complete
         case "leave": return .leave(argument)
@@ -93,8 +95,8 @@ enum DebugScreen {
             if let item = model.course.item(id) { TracingView(item: item, onDone: {}) }
         case .authoring:
             NavigationStack { StrokeAuthoringView() }
-        case .settings:
-            Color.clear.sheet(isPresented: .constant(true)) { SettingsView() }
+        case .tab(let tab):
+            MainTabs(tab: tab)
         case .onboarding(let question):
             OnboardingView(startAtQuestion: question)
         case .complete:
@@ -121,7 +123,7 @@ private struct DebugLesson: View {
     var body: some View {
         // The lesson sits over the course map, as it does in the app, so leaving or
         // finishing it has somewhere to go back to.
-        HomeView().fullScreenCover(isPresented: $isOpen) {
+        MainTabs().fullScreenCover(isPresented: $isOpen) {
             // A fixed seed keeps the same questions on every launch, so screens can be compared.
             var generator = model.makeGenerator()
             var rng = SeededGenerator(seed: 7)

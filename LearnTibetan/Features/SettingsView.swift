@@ -5,7 +5,6 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
-    @Environment(\.dismiss) private var dismiss
     @AppStorage(SettingsKey.profile) private var profile = ""
     @AppStorage(SettingsKey.showPhonetic) private var showPhonetic = true
     @AppStorage(SettingsKey.showWylie) private var showWylie = false
@@ -27,22 +26,17 @@ struct SettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
-                    HStack {
-                        Text("Settings").font(.largeTitle.bold())
-                        Spacer()
-                        CircleIconButton(systemImage: "xmark", label: "Close") { dismiss() }
-                    }
-                    .padding(.trailing, -4)
+                    Text("Settings").font(.largeTitle.bold())
 
-                    section("Reading help", footer: "Pronunciation is always shown for items that have no recording yet.") {
-                        group {
+                    TitledSection("Reading help", footer: "Pronunciation is always shown for items that have no recording yet.") {
+                        RowGroup {
                             toggleRow("Show pronunciation", systemImage: "character.bubble.fill", isOn: $showPhonetic)
-                            rowDivider
+                            RowDivider()
                             toggleRow("Show Wylie spelling", systemImage: "textformat.abc", isOn: $showWylie)
                         }
                     }
 
-                    section("About you") {
+                    TitledSection("About you") {
                         VStack(spacing: 8) {
                             ForEach(LearnerProfile.allCases) { option in
                                 ProfileOptionRow(option: option, isSelected: profile == option.rawValue, showsDetail: false) {
@@ -52,12 +46,12 @@ struct SettingsView: View {
                         }
                     }
 
-                    section("Reminder", footer: reminderDenied
+                    TitledSection("Reminder", footer: reminderDenied
                             ? "Notifications are turned off for this app. You can allow them in the Settings app." : nil) {
-                        group {
+                        RowGroup {
                             toggleRow("Daily reminder", systemImage: "bell.fill", isOn: $reminderEnabled.animation(Motion.move))
                             if reminderEnabled {
-                                rowDivider
+                                RowDivider()
                                 DatePicker("Time", selection: reminderTime, displayedComponents: .hourAndMinute)
                                     .padding(.leading, 44)
                                     .frame(minHeight: 52)
@@ -67,22 +61,14 @@ struct SettingsView: View {
                     }
 
                     #if DEBUG
-                    section("Content tools") {
-                        group {
+                    TitledSection("Content tools") {
+                        RowGroup {
                             NavigationLink { StrokeAuthoringView() } label: { linkRow("Draw stroke order", systemImage: "pencil.tip") }
-                            rowDivider
+                            RowDivider()
                             NavigationLink { ContentReportView() } label: { linkRow("Content report", systemImage: "list.bullet.clipboard.fill") }
                         }
                     }
                     #endif
-
-                    section("Credits") {
-                        Text("Noto Serif Tibetan © The Noto Project Authors, used under the SIL Open Font License 1.1. Review scheduling by swift-fsrs (MIT licence).")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .card(padding: 16, radius: Theme.tileRadius + 4)
-                    }
 
                     Button("Reset all progress") { confirmReset = true }
                         .buttonStyle(.soft(tint: .red))
@@ -92,6 +78,7 @@ struct SettingsView: View {
                 .padding(.bottom, 32)
             }
             .background(Theme.background)
+            .statusBarFade()
             .toolbar(.hidden, for: .navigationBar)
             .sensoryFeedback(.selection, trigger: profile)
             .onChange(of: reminderEnabled) { _, _ in updateReminder() }
@@ -117,45 +104,14 @@ struct SettingsView: View {
                 }
             }
         }
-        .brandStyle()
     }
 
     // MARK: Building blocks
 
-    private func section(_ title: String, footer: String? = nil, @ViewBuilder content: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(.headline).padding(.leading, 4)
-            content()
-            if let footer {
-                Text(footer).font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
-            }
-        }
-    }
-
-    /// Rows that belong together, on one card.
-    private func group(@ViewBuilder content: () -> some View) -> some View {
-        VStack(spacing: 0) { content() }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 4)
-            .background(Theme.card, in: .rect(cornerRadius: Theme.tileRadius + 4))
-    }
-
-    private var rowDivider: some View {
-        Divider().padding(.leading, 44)
-    }
-
-    private func rowIcon(_ systemImage: String) -> some View {
-        Image(systemName: systemImage)
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(Theme.accent)
-            .frame(width: 32, height: 32)
-            .background(Theme.softAccent, in: .circle)
-    }
-
     private func toggleRow(_ title: String, systemImage: String, isOn: Binding<Bool>) -> some View {
         Toggle(isOn: isOn) {
             HStack(spacing: 12) {
-                rowIcon(systemImage)
+                RowIcon(systemImage)
                 Text(title)
             }
         }
@@ -164,7 +120,7 @@ struct SettingsView: View {
 
     private func linkRow(_ title: String, systemImage: String) -> some View {
         HStack(spacing: 12) {
-            rowIcon(systemImage)
+            RowIcon(systemImage)
             Text(title).foregroundStyle(Color.primary)
             Spacer()
             Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(.tertiary)

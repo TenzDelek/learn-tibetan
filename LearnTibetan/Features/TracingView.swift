@@ -91,10 +91,37 @@ extension StrokeStyle {
     }
 }
 
-/// Teaches how a letter is written: watch the strokes, then trace them in order.
+/// One step of a lesson: trace the letter, then carry on.
 struct TracingView: View {
     let item: Item
     let onDone: () -> Void
+
+    @State private var isDone = false
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Text("Trace the letter")
+                .font(.title2.bold())
+                .padding(.top, 8)
+            TracingPad(item: item, isDone: $isDone)
+            Spacer(minLength: 0)
+        }
+        .padding(.top, 8)
+        .safeAreaInset(edge: .bottom) {
+            Button(action: onDone) { MorphingLabel(isDone ? "Continue" : "Skip") }
+                .buttonStyle(.primary)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
+        }
+    }
+}
+
+/// Teaches how a letter is written: watch the strokes, then trace them in order. Letters with
+/// no stroke data yet are drawn free-hand over the grey letter.
+struct TracingPad: View {
+    let item: Item
+    /// Turns true once every stroke has been traced or, free-hand, once something is drawn.
+    @Binding var isDone: Bool
 
     @Environment(AppModel.self) private var model
     @State private var completed = 0
@@ -109,19 +136,15 @@ struct TracingView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            VStack(spacing: 6) {
-                Text("Trace the letter").font(.title2.bold())
-                Text(instruction)
-                    .font(.subheadline.weight(hint == nil ? .regular : .semibold))
-                    .foregroundStyle(hint == nil ? Color.secondary : Theme.wrong)
-                    .multilineTextAlignment(.center)
-                    .frame(minHeight: 40)
-                    .contentTransition(.opacity)
-                    .animation(Motion.quick, value: instruction)
-                    .shake(trigger: misses)
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
+            Text(instruction)
+                .font(.subheadline.weight(hint == nil ? .regular : .semibold))
+                .foregroundStyle(hint == nil ? Color.secondary : Theme.wrong)
+                .multilineTextAlignment(.center)
+                .frame(minHeight: 40)
+                .contentTransition(.opacity)
+                .animation(Motion.quick, value: instruction)
+                .shake(trigger: misses)
+                .padding(.horizontal, 20)
 
             if let glyph {
                 GlyphCanvas(tibetan: item.tibetan, onStroke: isComplete(glyph) ? nil : { check($0, against: glyph) }) { side in
@@ -155,19 +178,11 @@ struct TracingView: View {
                 }
             }
             .buttonStyle(.pill)
-
-            Spacer(minLength: 0)
-        }
-        .padding(.top, 8)
-        .safeAreaInset(edge: .bottom) {
-            Button(action: onDone) { MorphingLabel(canContinue ? "Continue" : "Skip") }
-                .buttonStyle(.primary)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
         }
         .sensoryFeedback(.impact(weight: .light), trigger: completed)
         .sensoryFeedback(.success, trigger: canContinue) { _, new in new }
         .sensoryFeedback(.error, trigger: misses)
+        .onChange(of: canContinue, initial: true) { _, done in isDone = done }
         .task {
             if let glyph { playDemo(glyph) }
         }

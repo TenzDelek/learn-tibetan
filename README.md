@@ -148,7 +148,7 @@ Debug builds can open one screen directly, which is handy when working on it. Se
 | `-debugScreen breakdown:བསྒྲུབས`                | The breakdown of a syllable or word                                                                                                    |
 | `-debugScreen trace:ka`                         | Tracing for one item                                                                                                                   |
 | `-debugScreen authoring`                        | The stroke-order drawing screen                                                                                                        |
-| `-debugScreen settings`                         | Settings                                                                                                                               |
+| `-debugScreen settings`                         | The app opened on a tab other than Home (`draw`, `about` or `settings`)                                                                |
 | `-debugTray streak`                             | Home, with the streak tray open                                                                                                        |
 | `-debugScroll 300`                              | Home, scrolled down by that many points                                                                                                |
 | `-debugDaysAhead 3`                             | Moves the app's clock forward, to see the review queue and streak a few days later                                                     |

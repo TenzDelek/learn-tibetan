@@ -148,6 +148,80 @@ extension View {
     }
 }
 
+extension View {
+    /// For a scrolling screen with no navigation bar: keeps scrolled content from running
+    /// under the clock.
+    func statusBarFade() -> some View {
+        overlay(alignment: .top) {
+            LinearGradient(
+                stops: [.init(color: Theme.background, location: 0.85), .init(color: Theme.background.opacity(0), location: 1)],
+                startPoint: .top, endPoint: .bottom
+            )
+            .ignoresSafeArea(edges: .top)
+            .frame(height: 8)
+            .allowsHitTesting(false)
+        }
+    }
+}
+
+// MARK: - Grouped rows
+
+/// A headed block on a screen made of sections, such as Settings, with an optional note under it.
+struct TitledSection<Content: View>: View {
+    private let title: String
+    private let footer: String?
+    private let content: Content
+
+    init(_ title: String, footer: String? = nil, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.footer = footer
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).font(.headline).padding(.leading, 4)
+            content
+            if let footer {
+                Text(footer).font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+            }
+        }
+    }
+}
+
+/// Rows that belong together, on one card. Put a `RowDivider` between them.
+struct RowGroup<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(spacing: 0) { content }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 4)
+            .background(Theme.card, in: .rect(cornerRadius: Theme.tileRadius + 4))
+    }
+}
+
+/// A hairline between two rows of a `RowGroup`, starting where the row's text starts.
+struct RowDivider: View {
+    var body: some View {
+        Divider().padding(.leading, 44)
+    }
+}
+
+/// The small tinted circle at the start of a row.
+struct RowIcon: View {
+    let systemImage: String
+    init(_ systemImage: String) { self.systemImage = systemImage }
+
+    var body: some View {
+        Image(systemName: systemImage)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Theme.accent)
+            .frame(width: 32, height: 32)
+            .background(Theme.softAccent, in: .circle)
+    }
+}
+
 /// A capsule that fills with the brand gradient.
 struct ProgressTrack: View {
     /// 0 to 1.

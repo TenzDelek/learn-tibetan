@@ -32,6 +32,8 @@ targets:
       path: LearnTibetan/Info.plist
       properties:
         CFBundleDisplayName: Learn Tibetan
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UIAppFonts:
           - NotoSerifTibetan.ttf
